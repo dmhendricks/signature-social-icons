@@ -11,15 +11,12 @@
 //   custom                            src/incoming/<name>.svg (raw, not committed)
 // Legacy icons are skipped.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { normalize } from './lib/normalize.mjs';
+import { ROOT, at, readManifest } from './lib/manifest.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const at = (...p) => join(ROOT, ...p);
 const json = p => JSON.parse(readFileSync(at(p), 'utf8'));
 
-const manifest = json('src/icons.json');
+const manifest = readManifest();
 const versions = {
   'simple-icons': json('node_modules/simple-icons/package.json').version,
   fontawesome: json('node_modules/@fortawesome/fontawesome-free/package.json').version,

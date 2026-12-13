@@ -1,6 +1,7 @@
 node_modules
 docs/
 src/incoming/
+preview/
 
 # Editor directories and files
 .vscode/*

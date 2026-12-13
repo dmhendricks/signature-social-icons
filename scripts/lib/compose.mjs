@@ -1,0 +1,36 @@
+// Compose a finished icon SVG from a manifest entry, its normalized glyph and
+// a style. The canvas is 100×100, so 1 unit = 1% of the icon.
+import { readFileSync } from 'node:fs';
+import { Resvg } from '@resvg/resvg-js';
+import { at } from './manifest.mjs';
+
+const NS = 'http://www.w3.org/2000/svg';
+const round = n => Math.round(n * 1000) / 1000;
+
+export function readGlyph(name) {
+  const svg = readFileSync(at('src/svg', `${name}.svg`), 'utf8');
+  const d = svg.match(/<path\b[^>]*\bd="([^"]+)"/)?.[1];
+  if (!d) throw new Error(`${name}: no path in src/svg/${name}.svg`);
+  const fillRule = svg.match(/fill-rule="(\w+)"/)?.[1] ?? 'nonzero';
+  return { d, fillRule };
+}
+
+export function compose(icon, glyph, style) {
+  const size = icon.size ?? style.glyphSize;
+  const [dx, dy] = icon.offset ?? [0, 0];
+  const k = size / 24;
+  const tx = 50 + dx - 12 * k;
+  const ty = 50 + dy - 12 * k;
+
+  let shape;
+  if (style.shape === 'circle') shape = `<circle cx="50" cy="50" r="50" fill="${icon.color}"/>`;
+  else throw new Error(`unknown shape "${style.shape}"`);
+
+  const rule = glyph.fillRule === 'nonzero' ? '' : ` fill-rule="${glyph.fillRule}"`;
+  return `<svg xmlns="${NS}" viewBox="0 0 100 100">${shape}`
+    + `<path transform="translate(${round(tx)} ${round(ty)}) scale(${round(k)})" fill="${icon.fg ?? '#fff'}"${rule} d="${glyph.d}"/></svg>`;
+}
+
+export function renderPng(svg, px) {
+  return new Resvg(svg, { fitTo: { mode: 'width', value: px } }).render().asPng();
+}

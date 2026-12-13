@@ -9,10 +9,13 @@
   "devDependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
     "@resvg/resvg-js": "2.6.2",
+    "pngjs": "7.0.0",
     "simple-icons": "16.41.0",
     "svgo": "4.1.0"
   },
   "scripts": {
-    "import": "node scripts/import.mjs"
+    "import": "node scripts/import.mjs",
+    "build": "node scripts/build.mjs",
+    "calibrate": "node scripts/calibrate.mjs"
   }
 }
