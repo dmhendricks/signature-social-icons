@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature Social Icons: Preview</title>
+<style>
+	:root {
+		--light-bg: #ffffff;
+		--dark-bg: #1e1e22;
+		--checker-a: #ffffff;
+		--checker-b: #d4d4d8;
+		--custom-bg: #b81e24;
+	}
+	[data-theme="dark"] {
+		--page: #151518; --panel: #1f1f24; --ink: #e8e8ec; --muted: #9a9aa5; --line: #2e2e35; --accent: #e5484d;
+	}
+	[data-theme="light"] {
+		--page: #f4f4f6; --panel: #ffffff; --ink: #1b1b1f; --muted: #6b6b76; --line: #e2e2e8; --accent: #b81e24;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; background: var(--page); color: var(--ink);
+		font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		transition: background .2s, color .2s;
+	}
+	header {
+		position: sticky; top: 0; z-index: 5;
+		background: color-mix(in srgb, var(--page) 88%, transparent);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid var(--line);
+	}
+	.bar { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+	h1 { font-size: 16px; margin: 0 auto 0 0; font-weight: 650; letter-spacing: -.01em; }
+	h1 small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+	.group { display: flex; align-items: center; gap: 8px; }
+	.group > span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+	.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+	.seg button {
+		border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px;
+		padding: 6px 10px; cursor: pointer; border-right: 1px solid var(--line);
+	}
+	.seg button:last-child { border-right: 0; }
+	.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+	select, input[type="search"] {
+		font: inherit; font-size: 13px; color: var(--ink); background: var(--panel);
+		border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+	}
+	input[type="search"] { width: 130px; }
+	input[type="color"] { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel); cursor: pointer; }
+	label.check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+	.theme-toggle { margin-left: 4px; }
+
+	main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+	.hint { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
+	.hint kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+	.card {
+		background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+		cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s;
+		display: flex; flex-direction: column;
+	}
+	.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.18); border-color: var(--accent); }
+	.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.swatch { height: 110px; display: grid; place-items: center; }
+	.swatch img { display: block; image-rendering: auto; }
+	.zoomed .swatch img { image-rendering: pixelated; }
+	.name { padding: 8px 10px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
+	.name code { font: 12px ui-monospace, Menlo, monospace; }
+	.name .copied { color: var(--accent); font-size: 11px; opacity: 0; transition: opacity .15s; }
+	.card.flash .copied { opacity: 1; }
+	.empty { color: var(--muted); padding: 40px 0; text-align: center; display: none; }
+
+	/* Background modes applied to every swatch */
+	[data-bg="light"] .swatch { background: var(--light-bg); }
+	[data-bg="dark"] .swatch { background: var(--dark-bg); }
+	[data-bg="custom"] .swatch { background: var(--custom-bg); }
+	[data-bg="checker"] .swatch {
+		background-color: var(--checker-a);
+		background-image:
+			linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%),
+			linear-gradient(45deg, var(--checker-b) 25%, transparent 25%, transparent 75%, var(--checker-b) 75%);
+		background-size: 12px 12px; background-position: 0 0, 6px 6px;
+	}
+	/* Side-by-side: two swatches per card */
+	.pair { display: none; }
+	[data-bg="pair"] .swatch.single { display: none; }
+	[data-bg="pair"] .pair { display: grid; grid-template-columns: 1fr 1fr; }
+	[data-bg="pair"] .pair .swatch:first-child { background: var(--light-bg); }
+	[data-bg="pair"] .pair .swatch:last-child { background: var(--dark-bg); }
+	[data-bg="pair"] .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+
+	.toast {
+		position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+		background: var(--ink); color: var(--page); padding: 10px 14px; border-radius: 10px;
+		font: 12px ui-monospace, Menlo, monospace; max-width: calc(100% - 40px);
+		overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+		opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+	}
+	.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+	<div class="bar">
+		<h1>Signature Social Icons <small>round-flat-filled</small></h1>
+
+		<div class="group">
+			<span>Background</span>
+			<div class="seg" id="bg">
+				<button data-v="light">Light</button>
+				<button data-v="dark">Dark</button>
+				<button data-v="pair" title="Show each icon on light and dark at the same time">Both</button>
+				<button data-v="checker" title="Checkerboard makes transparent holes obvious">Checker</button>
+				<button data-v="custom">Custom</button>
+			</div>
+			<input type="color" id="custom" value="#b81e24" title="Custom background color">
+		</div>
+
+		<div class="group">
+			<span>Size</span>
+			<select id="size">
+				<option>35</option><option>40</option><option>45</option><option selected>50</option>
+				<option>55</option><option>60</option><option>65</option>
+			</select>
+			<label class="check" title="Show at 2× with hard pixels to inspect edges"><input type="checkbox" id="zoom"> 2×</label>
+		</div>
+
+		<input type="search" id="q" placeholder="Filter icons…" aria-label="Filter icons">
+
+		<div class="seg theme-toggle" id="theme" title="Page theme">
+			<button data-v="light">☀︎</button>
+			<button data-v="dark">☾</button>
+		</div>
+	</div>
+</header>
+
+<main>
+	<p class="hint">Click an icon to copy its jsDelivr URL. Shortcuts: <kbd>L</kbd> light, <kbd>D</kbd> dark, <kbd>B</kbd> both, <kbd>C</kbd> checker, <kbd>T</kbd> page theme, <kbd>/</kbd> filter.</p>
+	<div class="grid" id="grid"></div>
+	<p class="empty" id="empty">No icons match.</p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+	const ICONS = 'addthis amazon android apple askfm bebo blogger bloglovin bluesky bubblews call chirp comments delicious deviantart digg discord dribbble dropbox ello email facebook feedburner flickr flipboard forrst gab github googleplus houzz imgur instagram kik lastfm learnist linkedin mail medium myspace newsvine oovoo periscope pheed photobucket pinterest quora reddit rss search sharebloc sharethis skype skyrock slashdot snapchat soundcloud springme steam store stumbleupon sulia technorati thumbit tinder tumblr twitch twitter viber vimeo vine waze website weheartit whatsapp windows wordpress www x xing yahoo yelp youtube'.split(' ');
+	const CDN = 'https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/';
+
+	const $ = id => document.getElementById(id);
+	const root = document.documentElement;
+	const grid = $('grid');
+	const saved = JSON.parse(localStorage.getItem('ssi-demo') || '{}');
+	const state = Object.assign({ bg: 'pair', theme: 'dark', size: '50', zoom: false, custom: '#b81e24' }, saved);
+
+	function save() { localStorage.setItem('ssi-demo', JSON.stringify(state)); }
+
+	function render() {
+		const px = state.size, shown = state.zoom ? px * 2 : px;
+		const img = n => `<img src="icons/round-flat-filled/${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
+		grid.innerHTML = ICONS.map(n => `
+			<div class="card" tabindex="0" data-name="${n}" title="${n}.png">
+				<div class="swatch single">${img(n)}</div>
+				<div class="pair"><div class="swatch">${img(n)}</div><div class="swatch">${img(n)}</div></div>
+				<div class="name"><code>${n}</code><span class="copied">copied</span></div>
+			</div>`).join('');
+		filter();
+	}
+
+	function filter() {
+		const q = $('q').value.trim().toLowerCase();
+		let visible = 0;
+		for (const c of grid.children) {
+			const hit = c.dataset.name.includes(q);
+			c.hidden = !hit; visible += hit;
+		}
+		$('empty').style.display = visible ? 'none' : 'block';
+	}
+
+	function setSeg(id, v) {
+		for (const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.v === v);
+	}
+
+	function apply() {
+		root.dataset.theme = state.theme;
+		document.body.dataset.bg = state.bg;
+		document.body.classList.toggle('zoomed', state.zoom);
+		root.style.setProperty('--custom-bg', state.custom);
+		setSeg('bg', state.bg);
+		setSeg('theme', state.theme);
+		$('size').value = state.size;
+		$('zoom').checked = state.zoom;
+		$('custom').value = state.custom;
+		save();
+	}
+
+	$('bg').addEventListener('click', e => { if (e.target.dataset.v) { state.bg = e.target.dataset.v; apply(); } });
+	$('theme').addEventListener('click', e => { if (e.target.dataset.v) { state.theme = e.target.dataset.v; apply(); } });
+	$('custom').addEventListener('input', e => { state.custom = e.target.value; state.bg = 'custom'; apply(); });
+	$('size').addEventListener('change', e => { state.size = e.target.value; apply(); render(); });
+	$('zoom').addEventListener('change', e => { state.zoom = e.target.checked; apply(); render(); });
+	$('q').addEventListener('input', filter);
+
+	let toastTimer;
+	function copy(card) {
+		const url = `${CDN}${state.size}px/${card.dataset.name}.png`;
+		navigator.clipboard?.writeText(url);
+		card.classList.add('flash');
+		setTimeout(() => card.classList.remove('flash'), 900);
+		const t = $('toast');
+		t.textContent = url; t.classList.add('show');
+		clearTimeout(toastTimer);
+		toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+	}
+	grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) copy(c); });
+	grid.addEventListener('keydown', e => {
+		if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); copy(e.target); }
+	});
+
+	document.addEventListener('keydown', e => {
+		if (e.target.matches('input, select') || e.metaKey || e.ctrlKey || e.altKey) return;
+		const k = e.key.toLowerCase();
+		const bgKeys = { l: 'light', d: 'dark', b: 'pair', c: 'checker' };
+		if (bgKeys[k]) { state.bg = bgKeys[k]; apply(); }
+		else if (k === 't') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; apply(); }
+		else if (k === '/') { e.preventDefault(); $('q').focus(); }
+	});
+
+	apply();
+	render();
+</script>
+</body>
+</html>
