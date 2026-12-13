@@ -1,5 +1,6 @@
 node_modules
 docs/
+src/incoming/
 
 # Editor directories and files
 .vscode/*
