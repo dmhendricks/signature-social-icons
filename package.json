@@ -11,5 +11,8 @@
     "@resvg/resvg-js": "2.6.2",
     "simple-icons": "16.41.0",
     "svgo": "4.1.0"
+  },
+  "scripts": {
+    "import": "node scripts/import.mjs"
   }
 }
