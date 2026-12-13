@@ -159,7 +159,7 @@
 
 	function render() {
 		const px = state.size, shown = state.zoom ? px * 2 : px;
-		const img = n => `<img src="icons/round-flat-filled/${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
+		const img = n => `<img src="../icons/round-flat-filled/${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
 		grid.innerHTML = ICONS.map(n => `
 			<div class="card" tabindex="0" data-name="${n}" title="${n}.png">
 				<div class="swatch single">${img(n)}</div>
