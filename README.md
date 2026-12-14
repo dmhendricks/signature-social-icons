@@ -2,15 +2,19 @@
 
 [![Example email with a portrait, contact details, and five social icons in the signature](.github/assets/signature-email-indigo.webp)](https://dmhendricks.github.io/signature-social-icons/signature-example.html)
 
-I needed a reliable place to store social media icons for my e-mail signature ([example](https://dmhendricks.github.io/signature-social-icons/signature-example.html)) and be linkable via free CDN ([jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons)). The icons are generated from SVG sources (see [Credits](#credits)). Browse them all in the [icon preview](https://dmhendricks.github.io/signature-social-icons/).
+Round social media icons for e-mail signatures, rendered as PNGs from SVG sources and served free through the [jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons) CDN. See them in use in this [example signature](https://dmhendricks.github.io/signature-social-icons/signature-example.html), or browse the full set in the [icon preview](https://dmhendricks.github.io/signature-social-icons/).
+
+### 📌 Quick Start
+
+View source on [signature-example.html](https://github.com/dmhendricks/signature-social-icons/blob/main/demo/signature-example.html), modify for your needs and paste it into your e-mail client's signature field.
 
 ### Usage Example
 
-Example linking to X (formerly Twitter) icon via jsDelivr:
+Example linking to Facebook icon via jsDelivr:
 
 ```html
-<a href="https://x.com/SpaceXAI">
-  <img src="https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/50px/x.png" alt="X" title="X" width="25" height="25" />
+<a href="https://facebook.com/">
+  <img src="https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/50px/facebook.png" alt="Facebook" title="Facebook" width="25" height="25" />
 </a>
 ```
 
@@ -24,10 +28,12 @@ Icons are available at 35, 40, 45, 50, 55, 60, 65, 128 and 256px. For sharp icon
 
 ### Versions
 
-URLs without a version, like the one above, serve the latest release. jsDelivr caches them for up to 7 days, so a new release can take a week to reach every signature. To keep a specific look, pin a version:
+URLs without a version, like the one above, serve the latest release, not `main`, so changes on `main` don't reach them until a new release is tagged. jsDelivr caches them for up to 7 days, so a new release can take a week to reach every signature.
+
+**Pinning a version is recommended.** A pinned URL always serves the same file, so a later release can't change how your icons look or break them by renaming or removing a file:
 
 ```
-https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.0.0/icons/round-flat-filled/50px/x.png
+https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.0.0/icons/round-flat-filled/50px/facebook.png
 ```
 
 `@1.0.0` is the original icon set, before the icons were rebuilt from SVG.
