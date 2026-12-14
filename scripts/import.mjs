@@ -5,45 +5,14 @@
 //   npm run import -- github gab      these icons, overwriting existing files
 //   npm run import -- --force         every icon, overwriting existing files
 //
-// Glyph sources, from each icon's "source" in the manifest:
-//   simple-icons/<slug>               node_modules/simple-icons
-//   fontawesome/<brands|solid>/<id>   node_modules/@fortawesome/fontawesome-free
-//   custom                            src/incoming/<name>.svg (raw, not committed)
+// Glyph sources are described in scripts/lib/sources.mjs.
 // Legacy icons are skipped.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { normalize } from './lib/normalize.mjs';
 import { ROOT, at, readManifest } from './lib/manifest.mjs';
-
-const json = p => JSON.parse(readFileSync(at(p), 'utf8'));
+import { resolveSource } from './lib/sources.mjs';
 
 const manifest = readManifest();
-const versions = {
-  'simple-icons': json('node_modules/simple-icons/package.json').version,
-  fontawesome: json('node_modules/@fortawesome/fontawesome-free/package.json').version,
-};
-
-function resolve(name, source) {
-  if (source === 'custom') {
-    return { file: at('src/incoming', `${name}.svg`), extract: 'white' };
-  }
-  const [set, ...rest] = source.split('/');
-  const id = rest.join('/');
-  if (set === 'simple-icons') {
-    return {
-      file: at('node_modules/simple-icons/icons', `${id}.svg`),
-      extract: 'all',
-      comment: `Simple Icons ${versions[set]} (${id}), CC0 1.0`,
-    };
-  }
-  if (set === 'fontawesome') {
-    return {
-      file: at('node_modules/@fortawesome/fontawesome-free/svgs', `${id}.svg`),
-      extract: 'all',
-      comment: `Font Awesome Free ${versions[set]} (${id}), CC BY 4.0, https://fontawesome.com/license/free`,
-    };
-  }
-  throw new Error(`unknown source "${source}"`);
-}
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
@@ -61,7 +30,7 @@ for (const [name, icon] of Object.entries(manifest)) {
   if (existsSync(out) && !force && !named.length) { skipped++; continue; }
 
   try {
-    const { file, extract, comment } = resolve(name, icon.source);
+    const { file, extract, comment } = resolveSource(name, icon.source);
     if (!existsSync(file)) throw new Error(`source file not found: ${file.replace(ROOT + '/', '')}`);
     writeFileSync(out, normalize(readFileSync(file, 'utf8'), { extract: icon.extract ?? extract, comment }));
     written++;

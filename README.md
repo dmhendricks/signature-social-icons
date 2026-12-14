@@ -51,7 +51,10 @@ npm install
 npm run import      # write normalized glyphs to src/svg/ from src/icons.json
 npm run calibrate   # seed glyph size and position from the v1.0.0 icons
 npm run build       # render every icon and size into icons/
+npm run check       # validate the manifest, glyphs and PNGs
 ```
+
+CI runs `npm run check` on every push and pull request, then rebuilds the icons and fails if any generated file differs from what's committed.
 
 - `src/icons.json` lists every icon: its glyph source, background color, and glyph size and offset (in % of the icon).
 - `src/svg/` holds the normalized glyphs, one single-color path per icon.

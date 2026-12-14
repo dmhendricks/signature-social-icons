@@ -97,13 +97,25 @@ export function normalize(svg, { extract, comment }) {
     + `<path transform="matrix(${s} 0 0 ${s} ${tx} ${ty})" fill-rule="${fillRule}" d="${d}"/></svg>`;
   const out = optimize(fitted, svgoConfig).data;
 
-  // The result must be exactly one transform-free path that fills the box.
-  const pathCount = (out.match(/<path\b/g) || []).length;
-  if (pathCount !== 1) throw new Error(`expected 1 path after cleanup, got ${pathCount}`);
-  if (/transform=/.test(out)) throw new Error('transform was not applied to the path');
-  const check = new Resvg(out, RESVG_OPTIONS).getBBox();
-  const long = Math.max(check.width, check.height);
-  if (Math.abs(long - SIZE) > 0.1) throw new Error(`fitted glyph is ${long.toFixed(2)} units, expected ${SIZE}`);
-
+  validateGlyph(out);
   return out + '\n';
+}
+
+/**
+ * Throw unless svg is a normalized glyph: a 24×24 viewBox holding exactly one
+ * transform-free, uncolored path whose longest side fills the box, centered.
+ */
+export function validateGlyph(svg) {
+  if (!/<svg\b[^>]*\bviewBox="0 0 24 24"/.test(svg)) throw new Error('viewBox is not "0 0 24 24"');
+  const pathCount = (svg.match(/<path\b/g) || []).length;
+  if (pathCount !== 1) throw new Error(`expected 1 path, got ${pathCount}`);
+  if (/<(?!svg\b|path\b|\/|!--)/.test(svg)) throw new Error('contains elements other than <svg> and <path>');
+  if (/transform=/.test(svg)) throw new Error('transform was not applied to the path');
+  if (/\b(fill|stroke|style|class)=/.test(svg)) throw new Error('has fill, stroke, style or class attributes');
+  const box = new Resvg(svg, RESVG_OPTIONS).getBBox();
+  if (!box) throw new Error('empty glyph');
+  const long = Math.max(box.width, box.height);
+  if (Math.abs(long - SIZE) > 0.1) throw new Error(`glyph is ${long.toFixed(2)} units, expected ${SIZE}`);
+  const cx = box.x + box.width / 2 - SIZE / 2, cy = box.y + box.height / 2 - SIZE / 2;
+  if (Math.abs(cx) > 0.1 || Math.abs(cy) > 0.1) throw new Error(`glyph is off center by (${cx.toFixed(2)}, ${cy.toFixed(2)})`);
 }

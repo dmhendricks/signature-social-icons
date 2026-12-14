@@ -7,13 +7,14 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const at = (...p) => join(ROOT, ...p);
 
 const FILE = at('src/icons.json');
-const FIELD_ORDER = ['title', 'source', 'extract', 'color', 'fg', 'size', 'offset', 'legacy'];
+export const FIELD_ORDER = ['title', 'source', 'extract', 'color', 'fg', 'size', 'offset', 'legacy'];
 
 export function readManifest() {
   return JSON.parse(readFileSync(FILE, 'utf8'));
 }
 
-export function writeManifest(manifest) {
+// The canonical text of src/icons.json: sorted, one line per icon, fixed field order.
+export function formatManifest(manifest) {
   const names = Object.keys(manifest).sort();
   const pad = Math.max(...names.map(n => n.length)) + 4;
   const lines = names.map(name => {
@@ -29,5 +30,9 @@ export function writeManifest(manifest) {
       .join(', ');
     return `  ${(JSON.stringify(name) + ':').padEnd(pad)}{ ${body} }`;
   });
-  writeFileSync(FILE, `{\n${lines.join(',\n')}\n}\n`);
+  return `{\n${lines.join(',\n')}\n}\n`;
+}
+
+export function writeManifest(manifest) {
+  writeFileSync(FILE, formatManifest(manifest));
 }
