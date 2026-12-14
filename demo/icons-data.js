@@ -109,10 +109,6 @@ window.ICON_DATA = {
       "title": "Instagram"
     },
     {
-      "name": "kik",
-      "title": "Kik"
-    },
-    {
       "name": "kofi",
       "title": "Ko-fi"
     },
@@ -195,10 +191,6 @@ window.ICON_DATA = {
     {
       "name": "store",
       "title": "Store"
-    },
-    {
-      "name": "tinder",
-      "title": "Tinder"
     },
     {
       "name": "tumblr",
