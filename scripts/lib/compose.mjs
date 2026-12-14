@@ -5,6 +5,9 @@ import { Resvg } from '@resvg/resvg-js';
 import { at } from './manifest.mjs';
 
 const NS = 'http://www.w3.org/2000/svg';
+
+// Icons contain no text, so skip resvg's system font scan (about 140ms per render).
+export const RESVG_OPTIONS = { font: { loadSystemFonts: false } };
 const round = n => Math.round(n * 1000) / 1000;
 
 export function readGlyph(name) {
@@ -32,5 +35,5 @@ export function compose(icon, glyph, style) {
 }
 
 export function renderPng(svg, px) {
-  return new Resvg(svg, { fitTo: { mode: 'width', value: px } }).render().asPng();
+  return new Resvg(svg, { ...RESVG_OPTIONS, fitTo: { mode: 'width', value: px } }).render().asPng();
 }

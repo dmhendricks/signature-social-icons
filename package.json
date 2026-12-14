@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
+    "@napi-rs/image": "1.16.1",
     "@resvg/resvg-js": "2.6.2",
     "pngjs": "7.0.0",
     "simple-icons": "16.41.0",

@@ -4,6 +4,7 @@
 import { optimize } from 'svgo';
 import { Resvg } from '@resvg/resvg-js';
 import svgoConfig from '../../svgo.config.mjs';
+import { RESVG_OPTIONS } from './compose.mjs';
 
 const SIZE = 24;
 const WHITE = new Set(['#fff', '#ffffff', 'white']);
@@ -46,7 +47,7 @@ function flatten(svg) {
 }
 
 function bbox(viewBox, d, fillRule = 'nonzero') {
-  const box = new Resvg(`<svg xmlns="${NS}" viewBox="${viewBox}"><path fill-rule="${fillRule}" d="${d}"/></svg>`).getBBox();
+  const box = new Resvg(`<svg xmlns="${NS}" viewBox="${viewBox}"><path fill-rule="${fillRule}" d="${d}"/></svg>`, RESVG_OPTIONS).getBBox();
   if (!box) throw new Error('empty glyph');
   return box;
 }
@@ -100,7 +101,7 @@ export function normalize(svg, { extract, comment }) {
   const pathCount = (out.match(/<path\b/g) || []).length;
   if (pathCount !== 1) throw new Error(`expected 1 path after cleanup, got ${pathCount}`);
   if (/transform=/.test(out)) throw new Error('transform was not applied to the path');
-  const check = new Resvg(out).getBBox();
+  const check = new Resvg(out, RESVG_OPTIONS).getBBox();
   const long = Math.max(check.width, check.height);
   if (Math.abs(long - SIZE) > 0.1) throw new Error(`fitted glyph is ${long.toFixed(2)} units, expected ${SIZE}`);
 

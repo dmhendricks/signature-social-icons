@@ -1,7 +1,7 @@
 {
   "addthis":     { "title": "AddThis", "legacy": true },
   "amazon":      { "title": "Amazon", "source": "fontawesome/brands/amazon", "color": "#ff9900", "size": 45.9, "offset": [0.8, 0] },
-  "android":     { "title": "Android", "source": "simple-icons/android", "color": "#3ddc84", "size": 56 },
+  "android":     { "title": "Android", "source": "simple-icons/android", "color": "#3ddc84", "size": 56, "offset": [0, -3] },
   "apple":       { "title": "Apple", "source": "simple-icons/apple", "color": "#a6b1b7", "size": 53.5, "offset": [-1.5, -0.8] },
   "askfm":       { "title": "ASKfm", "legacy": true },
   "bebo":        { "title": "Bebo", "legacy": true },

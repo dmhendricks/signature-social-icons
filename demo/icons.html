@@ -11,6 +11,7 @@
 		--checker-a: #ffffff;
 		--checker-b: #d4d4d8;
 		--custom-bg: #b81e24;
+		--shown: 50;
 	}
 	[data-theme="dark"] {
 		--page: #151518; --panel: #1f1f24; --ink: #e8e8ec; --muted: #9a9aa5; --line: #2e2e35; --accent: #e5484d;
@@ -55,7 +56,7 @@
 	.hint { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
 	.hint kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 
-	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(130px, calc(var(--shown) * 1px + 40px)), 1fr)); gap: 12px; }
 	.card {
 		background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
 		cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s;
@@ -63,7 +64,7 @@
 	}
 	.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.18); border-color: var(--accent); }
 	.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-	.swatch { height: 110px; display: grid; place-items: center; }
+	.swatch { height: max(110px, calc(var(--shown) * 1px + 32px)); display: grid; place-items: center; }
 	.swatch img { display: block; image-rendering: auto; }
 	.zoomed .swatch img { image-rendering: pixelated; }
 	.name { padding: 8px 10px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
@@ -89,7 +90,7 @@
 	[data-bg="pair"] .pair { display: grid; grid-template-columns: 1fr 1fr; }
 	[data-bg="pair"] .pair .swatch:first-child { background: var(--light-bg); }
 	[data-bg="pair"] .pair .swatch:last-child { background: var(--dark-bg); }
-	[data-bg="pair"] .grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+	[data-bg="pair"] .grid { grid-template-columns: repeat(auto-fill, minmax(max(190px, calc(var(--shown) * 2px + 40px)), 1fr)); }
 
 	.toast {
 		position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
@@ -121,10 +122,7 @@
 
 		<div class="group">
 			<span>Size</span>
-			<select id="size">
-				<option>35</option><option>40</option><option>45</option><option selected>50</option>
-				<option>55</option><option>60</option><option>65</option>
-			</select>
+			<select id="size"></select>
 			<label class="check" title="Show at 2× with hard pixels to inspect edges"><input type="checkbox" id="zoom"> 2×</label>
 		</div>
 
@@ -145,8 +143,9 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="icons-data.js"></script>
 <script>
-	const ICONS = 'addthis amazon android apple askfm bebo blogger bloglovin bluesky bubblews call chirp comments delicious deviantart digg discord dribbble dropbox ello email facebook feedburner flickr flipboard forrst gab github googleplus houzz imgur instagram kik lastfm learnist linkedin mail medium myspace newsvine oovoo periscope pheed photobucket pinterest quora reddit rss search sharebloc sharethis skype skyrock slashdot snapchat soundcloud springme steam store stumbleupon sulia technorati thumbit tinder tumblr twitch twitter viber vimeo vine waze website weheartit whatsapp windows wordpress www x xing yahoo yelp youtube'.split(' ');
+	const { icons: ICONS, sizes: SIZES } = window.ICON_DATA;
 	const CDN = 'https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/';
 
 	const $ = id => document.getElementById(id);
@@ -155,13 +154,17 @@
 	const saved = JSON.parse(localStorage.getItem('ssi-demo') || '{}');
 	const state = Object.assign({ bg: 'pair', theme: 'dark', size: '50', zoom: false, custom: '#b81e24' }, saved);
 
+	if (!SIZES.includes(+state.size)) state.size = '50';
+	$('size').innerHTML = SIZES.map(px => `<option>${px}</option>`).join('');
+
 	function save() { localStorage.setItem('ssi-demo', JSON.stringify(state)); }
 
 	function render() {
 		const px = state.size, shown = state.zoom ? px * 2 : px;
+		root.style.setProperty('--shown', shown);
 		const img = n => `<img src="../icons/round-flat-filled/${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
-		grid.innerHTML = ICONS.map(n => `
-			<div class="card" tabindex="0" data-name="${n}" title="${n}.png">
+		grid.innerHTML = ICONS.map(({ name: n, title }) => `
+			<div class="card" tabindex="0" data-name="${n}" title="${title}: ${n}.png">
 				<div class="swatch single">${img(n)}</div>
 				<div class="pair"><div class="swatch">${img(n)}</div><div class="swatch">${img(n)}</div></div>
 				<div class="name"><code>${n}</code><span class="copied">copied</span></div>

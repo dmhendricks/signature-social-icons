@@ -15,7 +15,7 @@ import { PNG } from 'pngjs';
 import { Resvg } from '@resvg/resvg-js';
 import { readFileSync } from 'node:fs';
 import { ROOT, at, readManifest, writeManifest } from './lib/manifest.mjs';
-import { readGlyph, compose, renderPng } from './lib/compose.mjs';
+import { readGlyph, compose, renderPng, RESVG_OPTIONS } from './lib/compose.mjs';
 import { styles } from '../src/config.mjs';
 
 const REF_TAG = 'v1.0.0';
@@ -94,7 +94,7 @@ for (const [name, icon] of Object.entries(manifest)) {
   if (icon.size !== undefined && !force && !named.length) continue;
 
   // Glyph proportions in its normalized 24×24 box (longest side = 24).
-  const box = new Resvg(readFileSync(at('src/svg', `${name}.svg`), 'utf8')).getBBox();
+  const box = new Resvg(readFileSync(at('src/svg', `${name}.svg`), 'utf8'), RESVG_OPTIONS).getBBox();
   const pxPerUnit = Math.sqrt((old.w * old.h) / (box.width * box.height));
   icon.size = round1((24 * pxPerUnit / old.size) * 100);
   const offset = [round1((old.cx - old.size / 2) / old.size * 100), round1((old.cy - old.size / 2) / old.size * 100)];
