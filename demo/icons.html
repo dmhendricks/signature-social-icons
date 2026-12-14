@@ -55,6 +55,8 @@
 	main { max-width: 1200px; margin: 0 auto; padding: 20px; }
 	.hint { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
 	.hint kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+	.hint code { font: 12px ui-monospace, Menlo, monospace; }
+	.hint a { color: var(--accent); }
 
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(130px, calc(var(--shown) * 1px + 40px)), 1fr)); gap: 12px; }
 	.card {
@@ -136,6 +138,7 @@
 </header>
 
 <main>
+	<p class="hint">These are the newest icons, from the <code>main</code> branch. Copied links are version-less, so they serve the latest release<span id="latest"></span>, which may not include every icon or size shown here yet. <a href="https://github.com/dmhendricks/signature-social-icons">Usage and source on GitHub</a> · <a href="signature-example.html">Signature example</a></p>
 	<p class="hint">Click an icon to copy its jsDelivr URL. Shortcuts: <kbd>L</kbd> light, <kbd>D</kbd> dark, <kbd>B</kbd> both, <kbd>C</kbd> checker, <kbd>T</kbd> page theme, <kbd>/</kbd> filter.</p>
 	<div class="grid" id="grid"></div>
 	<p class="empty" id="empty">No icons match.</p>
@@ -147,6 +150,7 @@
 <script>
 	const { icons: ICONS, sizes: SIZES } = window.ICON_DATA;
 	const CDN = 'https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/';
+	const LOCAL = '../icons/round-flat-filled/';
 
 	const $ = id => document.getElementById(id);
 	const root = document.documentElement;
@@ -162,7 +166,7 @@
 	function render() {
 		const px = state.size, shown = state.zoom ? px * 2 : px;
 		root.style.setProperty('--shown', shown);
-		const img = n => `<img src="../icons/round-flat-filled/${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
+		const img = n => `<img src="${LOCAL}${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
 		grid.innerHTML = ICONS.map(({ name: n, title }) => `
 			<div class="card" tabindex="0" data-name="${n}" title="${title}: ${n}.png">
 				<div class="swatch single">${img(n)}</div>
@@ -233,6 +237,12 @@
 
 	apply();
 	render();
+
+	// The release that version-less CDN links currently serve.
+	fetch('https://data.jsdelivr.com/v1/packages/gh/dmhendricks/signature-social-icons/resolved?specifier=latest')
+		.then(r => r.ok ? r.json() : null)
+		.then(d => { if (d?.version) $('latest').textContent = ` (v${d.version})`; })
+		.catch(() => {});
 </script>
 </body>
 </html>

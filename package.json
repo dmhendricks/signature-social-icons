@@ -18,6 +18,7 @@
     "import": "node scripts/import.mjs",
     "build": "node scripts/build.mjs",
     "calibrate": "node scripts/calibrate.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "site": "node scripts/site.mjs"
   }
 }

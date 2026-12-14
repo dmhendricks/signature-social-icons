@@ -1,6 +1,6 @@
 # E-mail Signature Social Icons
 
-I needed a reliable place to store social media icons for my e-mail signature ([example](https://rawcdn.githack.com/dmhendricks/signature-social-icons/main/demo/signature-example.html)) and be linkable via free CDN ([jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons)). The icons are generated from SVG sources (see [Credits](#credits)). Browse them all in the [icon preview](https://raw.githack.com/dmhendricks/signature-social-icons/main/demo/icons.html).
+I needed a reliable place to store social media icons for my e-mail signature ([example](https://dmhendricks.github.io/signature-social-icons/signature-example.html)) and be linkable via free CDN ([jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons)). The icons are generated from SVG sources (see [Credits](#credits)). Browse them all in the [icon preview](https://dmhendricks.github.io/signature-social-icons/).
 
 ### Usage Example
 
@@ -38,7 +38,6 @@ Icons for services that have shut down or are rarely used (Vine, Google+, Delici
 
 - [Font Awesome Free](https://fontawesome.com) 7.3.1, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): amazon, blogger, call, comments, email, facebook, linkedin, mail, pinterest, reddit, search, skype, steam, store, twitter, windows, www and yahoo. The glyphs were recolored, resized and placed on a circle.
 - [Simple Icons](https://simpleicons.org) 16.41.0, licensed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): most other brand icons.
-- The original round icon set by [Tom](http://tomswebspace.com/round-social-media-icons/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons), still used for the discontinued services above.
 
 All brand names and logos are trademarks of their respective owners.
 
@@ -52,9 +51,10 @@ npm run import      # write normalized glyphs to src/svg/ from src/icons.json
 npm run calibrate   # seed glyph size and position from the v1.0.0 icons
 npm run build       # render every icon and size into icons/
 npm run check       # validate the manifest, glyphs and PNGs
+npm run site        # assemble the GitHub Pages demo in _site/
 ```
 
-CI runs `npm run check` on every push and pull request, then rebuilds the icons and fails if any generated file differs from what's committed.
+CI runs `npm run check` on every push and pull request, then rebuilds the icons and fails if any generated file differs from what's committed. On `main`, a passing run deploys the demo to [GitHub Pages](https://dmhendricks.github.io/signature-social-icons/).
 
 - `src/icons.json` lists every icon: its glyph source, background color, and glyph size and offset (in % of the icon).
 - `src/svg/` holds the normalized glyphs, one single-color path per icon.
