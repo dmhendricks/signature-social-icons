@@ -25,6 +25,10 @@ window.ICON_DATA = {
       "title": "Apple"
     },
     {
+      "name": "applepodcasts",
+      "title": "Apple Podcasts"
+    },
+    {
       "name": "behance",
       "title": "Behance"
     },
@@ -129,6 +133,10 @@ window.ICON_DATA = {
       "title": "Hugging Face"
     },
     {
+      "name": "iheartradio",
+      "title": "iHeartRadio"
+    },
+    {
       "name": "imgur",
       "title": "Imgur"
     },
@@ -205,6 +213,10 @@ window.ICON_DATA = {
       "title": "Pinterest"
     },
     {
+      "name": "podcast",
+      "title": "Podcast"
+    },
+    {
       "name": "quora",
       "title": "Quora"
     },
@@ -243,6 +255,10 @@ window.ICON_DATA = {
     {
       "name": "soundcloud",
       "title": "SoundCloud"
+    },
+    {
+      "name": "spotify",
+      "title": "Spotify"
     },
     {
       "name": "stackoverflow",
