@@ -65,6 +65,10 @@ window.ICON_DATA = {
       "title": "Discord"
     },
     {
+      "name": "document",
+      "title": "Document"
+    },
+    {
       "name": "dribbble",
       "title": "Dribbble"
     },
@@ -119,6 +123,10 @@ window.ICON_DATA = {
     {
       "name": "linkedin",
       "title": "LinkedIn"
+    },
+    {
+      "name": "linktree",
+      "title": "Linktree"
     },
     {
       "name": "mail",
