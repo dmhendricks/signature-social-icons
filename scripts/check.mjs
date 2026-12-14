@@ -29,7 +29,7 @@ const HEX = /^#[0-9a-f]{6}$/;
 const isNum = v => typeof v === 'number' && Number.isFinite(v);
 
 if (readFileSync(at('src/icons.json'), 'utf8') !== formatManifest(manifest)) {
-  fail('src/icons.json', 'not in canonical format (sorted, one line per icon, fields in order)');
+  fail('src/icons.json', 'not in canonical format (npm run build or npm run import rewrites it)');
 }
 for (const [name, icon] of Object.entries(manifest)) {
   const where = `src/icons.json "${name}"`;

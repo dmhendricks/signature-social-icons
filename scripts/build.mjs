@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
-import { at, readManifest } from './lib/manifest.mjs';
+import { at, tidyManifest } from './lib/manifest.mjs';
 import { readGlyph, compose, renderPng } from './lib/compose.mjs';
 import { sizes, styles } from '../src/config.mjs';
 import imageLib from '@napi-rs/image';
@@ -24,7 +24,7 @@ const outIndex = args.indexOf('--out');
 const outDir = outIndex >= 0 ? at(args[outIndex + 1]) : at('icons');
 const named = args.filter((a, i) => !a.startsWith('--') && !(outIndex >= 0 && i === outIndex + 1));
 
-const manifest = readManifest();
+const manifest = tidyManifest();
 for (const n of named) if (!manifest[n]) throw new Error(`"${n}" is not in src/icons.json`);
 
 const jobs = [];

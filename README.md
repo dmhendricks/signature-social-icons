@@ -1,5 +1,7 @@
 # E-mail Signature Social Icons
 
+[![Example email with a portrait, contact details, and five social icons in the signature](.github/assets/signature-email-indigo.webp)](https://dmhendricks.github.io/signature-social-icons/signature-example.html)
+
 I needed a reliable place to store social media icons for my e-mail signature ([example](https://dmhendricks.github.io/signature-social-icons/signature-example.html)) and be linkable via free CDN ([jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons)). The icons are generated from SVG sources (see [Credits](#credits)). Browse them all in the [icon preview](https://dmhendricks.github.io/signature-social-icons/).
 
 ### Usage Example
@@ -12,7 +14,7 @@ Example linking to X (formerly Twitter) icon via jsDelivr:
 </a>
 ```
 
-Replace the [icon name](https://github.com/dmhendricks/signature-social-icons/tree/main/icons/round-flat-filled/50px/) and social media link as desired.
+Find the icon you want in the [icon preview](https://dmhendricks.github.io/signature-social-icons/) and click it to copy its URL, then replace the social media link as desired.
 
 Please **DO NOT** link to the file directly on GitHub. Please use a CDN, as shown above.
 
@@ -22,7 +24,7 @@ Icons are available at 35, 40, 45, 50, 55, 60, 65, 128 and 256px. For sharp icon
 
 ### Versions
 
-URLs without a version, like the one above, always serve the latest release. To keep a specific look, pin a version:
+URLs without a version, like the one above, serve the latest release. jsDelivr caches them for up to 7 days, so a new release can take a week to reach every signature. To keep a specific look, pin a version:
 
 ```
 https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.0.0/icons/round-flat-filled/50px/x.png
@@ -59,3 +61,17 @@ CI runs `npm run check` on every push and pull request, then rebuilds the icons 
 - `src/icons.json` lists every icon: its glyph source, background color, and glyph size and offset (in % of the icon).
 - `src/svg/` holds the normalized glyphs, one single-color path per icon.
 - `src/config.mjs` sets the output sizes and the default glyph size.
+
+#### Adding an icon
+
+1. Add a line anywhere in `src/icons.json` with a `title`, a `source` and a background `color` (the scripts sort and align it). The source is one of:
+   - `simple-icons/<slug>` or `fontawesome/<brands|solid>/<id>`, from the installed packages.
+   - `custom`, for an SVG you supply as `src/incoming/<name>.svg`. By default the glyph is the white artwork on a colored shape; set `"extract": "all"` for a plain single-color mark, or `"extract": "holes"` for a mark cut out of a shape. Only the normalized glyph is committed, not the file in `src/incoming/`.
+2. Run `npm run import -- <name>` to write the glyph to `src/svg/`.
+3. Run `npm run build -- <name>` to render it at every size.
+4. Open `demo/icons.html` and compare it with its neighbors. If it looks too big, small or off-center, set `size` (its longest side, in % of the icon) or `offset` (`[x, y]`, in %) and build again.
+5. Run `npm run check`, then commit the manifest line, the glyph and the PNGs.
+
+### License
+
+This repository is licensed under [GPL-3.0](LICENSE). The Font Awesome glyphs it includes remain under CC BY 4.0 (see [Credits](#credits)).

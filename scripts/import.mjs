@@ -9,10 +9,10 @@
 // Legacy icons are skipped.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { normalize } from './lib/normalize.mjs';
-import { ROOT, at, readManifest } from './lib/manifest.mjs';
+import { ROOT, at, tidyManifest } from './lib/manifest.mjs';
 import { resolveSource } from './lib/sources.mjs';
 
-const manifest = readManifest();
+const manifest = tidyManifest();
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');

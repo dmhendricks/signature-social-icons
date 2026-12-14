@@ -36,3 +36,15 @@ export function formatManifest(manifest) {
 export function writeManifest(manifest) {
   writeFileSync(FILE, formatManifest(manifest));
 }
+
+// Read the manifest, rewriting it in canonical format first if hand edits
+// left it unsorted or misaligned.
+export function tidyManifest() {
+  const manifest = readManifest();
+  const text = formatManifest(manifest);
+  if (readFileSync(FILE, 'utf8') !== text) {
+    writeFileSync(FILE, text);
+    console.log('src/icons.json reformatted');
+  }
+  return readManifest();
+}
