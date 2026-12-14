@@ -133,8 +133,16 @@ window.ICON_DATA = {
       "title": "Mail"
     },
     {
+      "name": "mastodon",
+      "title": "Mastodon"
+    },
+    {
       "name": "medium",
       "title": "Medium"
+    },
+    {
+      "name": "messenger",
+      "title": "Messenger"
     },
     {
       "name": "myspace",
@@ -177,6 +185,10 @@ window.ICON_DATA = {
       "title": "Search"
     },
     {
+      "name": "signal",
+      "title": "Signal"
+    },
+    {
       "name": "skype",
       "title": "Skype"
     },
@@ -199,6 +211,18 @@ window.ICON_DATA = {
     {
       "name": "store",
       "title": "Store"
+    },
+    {
+      "name": "telegram",
+      "title": "Telegram"
+    },
+    {
+      "name": "threads",
+      "title": "Threads"
+    },
+    {
+      "name": "tiktok",
+      "title": "TikTok"
     },
     {
       "name": "tumblr",
