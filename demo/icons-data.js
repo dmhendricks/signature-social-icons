@@ -37,8 +37,16 @@ window.ICON_DATA = {
       "title": "Bluesky"
     },
     {
+      "name": "buymeacoffee",
+      "title": "Buy Me a Coffee"
+    },
+    {
       "name": "call",
       "title": "Call"
+    },
+    {
+      "name": "cashapp",
+      "title": "Cash App"
     },
     {
       "name": "comments",
@@ -105,6 +113,10 @@ window.ICON_DATA = {
       "title": "Kik"
     },
     {
+      "name": "kofi",
+      "title": "Ko-fi"
+    },
+    {
       "name": "lastfm",
       "title": "Last.fm"
     },
@@ -123,6 +135,14 @@ window.ICON_DATA = {
     {
       "name": "myspace",
       "title": "Myspace"
+    },
+    {
+      "name": "patreon",
+      "title": "Patreon"
+    },
+    {
+      "name": "paypal",
+      "title": "PayPal"
     },
     {
       "name": "periscope",
@@ -193,6 +213,10 @@ window.ICON_DATA = {
       "title": "Twitter"
     },
     {
+      "name": "venmo",
+      "title": "Venmo"
+    },
+    {
       "name": "viber",
       "title": "Viber"
     },
@@ -215,6 +239,10 @@ window.ICON_DATA = {
     {
       "name": "windows",
       "title": "Windows"
+    },
+    {
+      "name": "wise",
+      "title": "Wise"
     },
     {
       "name": "wordpress",
