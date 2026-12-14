@@ -25,6 +25,10 @@ window.ICON_DATA = {
       "title": "Apple"
     },
     {
+      "name": "behance",
+      "title": "Behance"
+    },
+    {
       "name": "blogger",
       "title": "Blogger"
     },
@@ -85,6 +89,10 @@ window.ICON_DATA = {
       "title": "Facebook"
     },
     {
+      "name": "figma",
+      "title": "Figma"
+    },
+    {
       "name": "flickr",
       "title": "Flickr"
     },
@@ -111,6 +119,10 @@ window.ICON_DATA = {
     {
       "name": "instagram",
       "title": "Instagram"
+    },
+    {
+      "name": "kick",
+      "title": "Kick"
     },
     {
       "name": "kofi",
@@ -179,6 +191,10 @@ window.ICON_DATA = {
     {
       "name": "rss",
       "title": "RSS"
+    },
+    {
+      "name": "rumble",
+      "title": "Rumble"
     },
     {
       "name": "search",
