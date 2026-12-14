@@ -53,6 +53,10 @@ window.ICON_DATA = {
       "title": "Cash App"
     },
     {
+      "name": "codeberg",
+      "title": "Codeberg"
+    },
+    {
       "name": "comments",
       "title": "Comments"
     },
@@ -109,8 +113,20 @@ window.ICON_DATA = {
       "title": "GitHub"
     },
     {
+      "name": "githubsponsors",
+      "title": "GitHub Sponsors"
+    },
+    {
+      "name": "gitlab",
+      "title": "GitLab"
+    },
+    {
       "name": "houzz",
       "title": "Houzz"
+    },
+    {
+      "name": "huggingface",
+      "title": "Hugging Face"
     },
     {
       "name": "imgur",
@@ -119,6 +135,10 @@ window.ICON_DATA = {
     {
       "name": "instagram",
       "title": "Instagram"
+    },
+    {
+      "name": "kaggle",
+      "title": "Kaggle"
     },
     {
       "name": "kick",
@@ -159,6 +179,10 @@ window.ICON_DATA = {
     {
       "name": "myspace",
       "title": "Myspace"
+    },
+    {
+      "name": "npm",
+      "title": "npm"
     },
     {
       "name": "patreon",
@@ -219,6 +243,10 @@ window.ICON_DATA = {
     {
       "name": "soundcloud",
       "title": "SoundCloud"
+    },
+    {
+      "name": "stackoverflow",
+      "title": "Stack Overflow"
     },
     {
       "name": "steam",
