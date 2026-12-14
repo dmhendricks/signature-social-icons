@@ -45,6 +45,7 @@ Icons for services that have shut down or are rarely used (Vine, Google+, Delici
 ### Credits
 
 - [Font Awesome Free](https://fontawesome.com) 7.3.1, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): amazon, blogger, call, comments, document, email, facebook, githubsponsors, kaggle, linkedin, linktree, mail, pinterest, podcast, reddit, search, skype, steam, store, twitter, venmo, windows, www and yahoo. The glyphs were recolored, resized and placed on a circle.
+- [AI](https://thenounproject.com/icon/ai-7865720/) by Styfico from [Noun Project](https://thenounproject.com/), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): ai. The glyph was recolored, resized and placed on a circle.
 - [Simple Icons](https://simpleicons.org) 16.41.0, licensed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): most other brand icons.
 
 All brand names and logos are trademarks of their respective owners.
@@ -80,4 +81,4 @@ CI runs `npm run check` on every push and pull request, then rebuilds the icons 
 
 ### License
 
-This repository is licensed under [GPL-3.0](LICENSE). The Font Awesome glyphs it includes remain under CC BY 4.0 (see [Credits](#credits)).
+This repository is licensed under [GPL-3.0](LICENSE). The Font Awesome and Noun Project glyphs it includes remain under their CC BY licenses (see [Credits](#credits)).

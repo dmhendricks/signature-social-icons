@@ -13,6 +13,10 @@ window.ICON_DATA = {
   ],
   "icons": [
     {
+      "name": "ai",
+      "title": "AI"
+    },
+    {
       "name": "amazon",
       "title": "Amazon"
     },
