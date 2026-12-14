@@ -1,6 +1,6 @@
 # E-mail Signature Social Icons
 
-I needed a reliable place to store social media icons for my e-mail signature ([example](https://rawcdn.githack.com/dmhendricks/signature-social-icons/master/demo/signature-example.html)) and be linkable via free CDN ([jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons)). The icons are generated from SVG sources (see [Credits](#credits)). Browse them all in the [icon preview](https://raw.githack.com/dmhendricks/signature-social-icons/master/demo/icons.html).
+I needed a reliable place to store social media icons for my e-mail signature ([example](https://rawcdn.githack.com/dmhendricks/signature-social-icons/main/demo/signature-example.html)) and be linkable via free CDN ([jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons)). The icons are generated from SVG sources (see [Credits](#credits)). Browse them all in the [icon preview](https://raw.githack.com/dmhendricks/signature-social-icons/main/demo/icons.html).
 
 ### Usage Example
 
@@ -12,7 +12,7 @@ Example linking to X (formerly Twitter) icon via jsDelivr:
 </a>
 ```
 
-Replace the [icon name](https://github.com/dmhendricks/signature-social-icons/tree/master/icons/round-flat-filled/50px/) and social media link as desired.
+Replace the [icon name](https://github.com/dmhendricks/signature-social-icons/tree/main/icons/round-flat-filled/50px/) and social media link as desired.
 
 Please **DO NOT** link to the file directly on GitHub. Please use a CDN, as shown above.
 
