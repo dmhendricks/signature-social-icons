@@ -113,6 +113,10 @@ window.ICON_DATA = {
       "title": "Figma"
     },
     {
+      "name": "fiverr",
+      "title": "Fiverr"
+    },
+    {
       "name": "flickr",
       "title": "Flickr"
     },
@@ -249,6 +253,10 @@ window.ICON_DATA = {
       "title": "Podcast"
     },
     {
+      "name": "portfolio",
+      "title": "Portfolio"
+    },
+    {
       "name": "quora",
       "title": "Quora"
     },
@@ -313,6 +321,10 @@ window.ICON_DATA = {
       "title": "Substack"
     },
     {
+      "name": "support",
+      "title": "Support"
+    },
+    {
       "name": "telegram",
       "title": "Telegram"
     },
@@ -335,6 +347,10 @@ window.ICON_DATA = {
     {
       "name": "twitter",
       "title": "Twitter"
+    },
+    {
+      "name": "upwork",
+      "title": "Upwork"
     },
     {
       "name": "vcard",
