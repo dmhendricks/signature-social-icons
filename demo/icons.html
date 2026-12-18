@@ -10,7 +10,6 @@
 		--dark-bg: #1e1e22;
 		--checker-a: #ffffff;
 		--checker-b: #d4d4d8;
-		--custom-bg: #b81e24;
 		--shown: 50;
 	}
 	[data-theme="dark"] {
@@ -48,8 +47,6 @@
 		border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
 	}
 	input[type="search"] { width: 130px; }
-	input[type="color"] { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel); cursor: pointer; }
-	label.check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
 	.theme-toggle { margin-left: 4px; }
 
 	main { max-width: 1200px; margin: 0 auto; padding: 20px; }
@@ -64,11 +61,11 @@
 		cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s;
 		display: flex; flex-direction: column;
 	}
+	.card[hidden] { display: none; }
 	.card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.18); border-color: var(--accent); }
 	.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 	.swatch { height: max(110px, calc(var(--shown) * 1px + 32px)); display: grid; place-items: center; }
 	.swatch img { display: block; image-rendering: auto; }
-	.zoomed .swatch img { image-rendering: pixelated; }
 	.name { padding: 8px 10px; font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
 	.name code { font: 12px ui-monospace, Menlo, monospace; }
 	.name .copied { color: var(--accent); font-size: 11px; opacity: 0; transition: opacity .15s; }
@@ -78,7 +75,6 @@
 	/* Background modes applied to every swatch */
 	[data-bg="light"] .swatch { background: var(--light-bg); }
 	[data-bg="dark"] .swatch { background: var(--dark-bg); }
-	[data-bg="custom"] .swatch { background: var(--custom-bg); }
 	[data-bg="checker"] .swatch {
 		background-color: var(--checker-a);
 		background-image:
@@ -117,15 +113,12 @@
 				<button data-v="dark">Dark</button>
 				<button data-v="pair" title="Show each icon on light and dark at the same time">Both</button>
 				<button data-v="checker" title="Checkerboard makes transparent holes obvious">Checker</button>
-				<button data-v="custom">Custom</button>
 			</div>
-			<input type="color" id="custom" value="#b81e24" title="Custom background color">
 		</div>
 
 		<div class="group">
 			<span>Size</span>
 			<select id="size"></select>
-			<label class="check" title="Show at 2× with hard pixels to inspect edges"><input type="checkbox" id="zoom"> 2×</label>
 		</div>
 
 		<input type="search" id="q" placeholder="Filter icons…" aria-label="Filter icons">
@@ -156,17 +149,19 @@
 	const root = document.documentElement;
 	const grid = $('grid');
 	const saved = JSON.parse(localStorage.getItem('ssi-demo') || '{}');
-	const state = Object.assign({ bg: 'pair', theme: 'dark', size: '50', zoom: false, custom: '#b81e24' }, saved);
+	const { bg, theme, size } = Object.assign({ bg: 'pair', theme: 'dark', size: '50' }, saved);
+	const state = { bg, theme, size };
 
 	if (!SIZES.includes(+state.size)) state.size = '50';
+	if (!['light', 'dark', 'pair', 'checker'].includes(state.bg)) state.bg = 'pair';
 	$('size').innerHTML = SIZES.map(px => `<option>${px}</option>`).join('');
 
 	function save() { localStorage.setItem('ssi-demo', JSON.stringify(state)); }
 
 	function render() {
-		const px = state.size, shown = state.zoom ? px * 2 : px;
-		root.style.setProperty('--shown', shown);
-		const img = n => `<img src="${LOCAL}${px}px/${n}.png" width="${shown}" height="${shown}" alt="${n}" loading="lazy">`;
+		const px = state.size;
+		root.style.setProperty('--shown', px);
+		const img = n => `<img src="${LOCAL}${px}px/${n}.png" width="${px}" height="${px}" alt="${n}" loading="lazy">`;
 		grid.innerHTML = ICONS.map(({ name: n, title }) => `
 			<div class="card" tabindex="0" data-name="${n}" title="${title}: ${n}.png">
 				<div class="swatch single">${img(n)}</div>
@@ -193,21 +188,15 @@
 	function apply() {
 		root.dataset.theme = state.theme;
 		document.body.dataset.bg = state.bg;
-		document.body.classList.toggle('zoomed', state.zoom);
-		root.style.setProperty('--custom-bg', state.custom);
 		setSeg('bg', state.bg);
 		setSeg('theme', state.theme);
 		$('size').value = state.size;
-		$('zoom').checked = state.zoom;
-		$('custom').value = state.custom;
 		save();
 	}
 
 	$('bg').addEventListener('click', e => { if (e.target.dataset.v) { state.bg = e.target.dataset.v; apply(); } });
 	$('theme').addEventListener('click', e => { if (e.target.dataset.v) { state.theme = e.target.dataset.v; apply(); } });
-	$('custom').addEventListener('input', e => { state.custom = e.target.value; state.bg = 'custom'; apply(); });
 	$('size').addEventListener('change', e => { state.size = e.target.value; apply(); render(); });
-	$('zoom').addEventListener('change', e => { state.zoom = e.target.checked; apply(); render(); });
 	$('q').addEventListener('input', filter);
 
 	let toastTimer;

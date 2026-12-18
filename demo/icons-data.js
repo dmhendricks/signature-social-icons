@@ -53,6 +53,14 @@ window.ICON_DATA = {
       "title": "Buy Me a Coffee"
     },
     {
+      "name": "calendar",
+      "title": "Calendar"
+    },
+    {
+      "name": "calendly",
+      "title": "Calendly"
+    },
+    {
       "name": "call",
       "title": "Call"
     },
@@ -129,6 +137,10 @@ window.ICON_DATA = {
       "title": "GitLab"
     },
     {
+      "name": "google",
+      "title": "Google"
+    },
+    {
       "name": "houzz",
       "title": "Houzz"
     },
@@ -165,6 +177,10 @@ window.ICON_DATA = {
       "title": "Last.fm"
     },
     {
+      "name": "link",
+      "title": "Link"
+    },
+    {
       "name": "linkedin",
       "title": "LinkedIn"
     },
@@ -175,6 +191,10 @@ window.ICON_DATA = {
     {
       "name": "mail",
       "title": "Mail"
+    },
+    {
+      "name": "map",
+      "title": "Map"
     },
     {
       "name": "mastodon",
@@ -189,8 +209,16 @@ window.ICON_DATA = {
       "title": "Messenger"
     },
     {
+      "name": "mobile",
+      "title": "Mobile"
+    },
+    {
       "name": "myspace",
       "title": "Myspace"
+    },
+    {
+      "name": "newsletter",
+      "title": "Newsletter"
     },
     {
       "name": "npm",
@@ -253,6 +281,10 @@ window.ICON_DATA = {
       "title": "Slashdot"
     },
     {
+      "name": "sms",
+      "title": "SMS"
+    },
+    {
       "name": "snapchat",
       "title": "Snapchat"
     },
@@ -275,6 +307,10 @@ window.ICON_DATA = {
     {
       "name": "store",
       "title": "Store"
+    },
+    {
+      "name": "substack",
+      "title": "Substack"
     },
     {
       "name": "telegram",
@@ -301,12 +337,20 @@ window.ICON_DATA = {
       "title": "Twitter"
     },
     {
+      "name": "vcard",
+      "title": "vCard"
+    },
+    {
       "name": "venmo",
       "title": "Venmo"
     },
     {
       "name": "viber",
       "title": "Viber"
+    },
+    {
+      "name": "video",
+      "title": "Video"
     },
     {
       "name": "vimeo",
@@ -359,6 +403,10 @@ window.ICON_DATA = {
     {
       "name": "youtube",
       "title": "YouTube"
+    },
+    {
+      "name": "zoom",
+      "title": "Zoom"
     }
   ]
 };
