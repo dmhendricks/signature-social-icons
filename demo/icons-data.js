@@ -41,6 +41,10 @@ window.ICON_DATA = {
       "title": "Apple Podcasts"
     },
     {
+      "name": "appstore",
+      "title": "App Store"
+    },
+    {
       "name": "bandcamp",
       "title": "Bandcamp"
     },
@@ -121,8 +125,16 @@ window.ICON_DATA = {
       "title": "Dropbox"
     },
     {
+      "name": "ebay",
+      "title": "eBay"
+    },
+    {
       "name": "email",
       "title": "Email"
+    },
+    {
+      "name": "etsy",
+      "title": "Etsy"
     },
     {
       "name": "facebook",
@@ -161,6 +173,10 @@ window.ICON_DATA = {
       "title": "GitLab"
     },
     {
+      "name": "glassdoor",
+      "title": "Glassdoor"
+    },
+    {
       "name": "gofundme",
       "title": "GoFundMe"
     },
@@ -171,6 +187,14 @@ window.ICON_DATA = {
     {
       "name": "google",
       "title": "Google"
+    },
+    {
+      "name": "googlemeet",
+      "title": "Google Meet"
+    },
+    {
+      "name": "googleplay",
+      "title": "Google Play"
     },
     {
       "name": "houzz",
@@ -187,6 +211,10 @@ window.ICON_DATA = {
     {
       "name": "imgur",
       "title": "Imgur"
+    },
+    {
+      "name": "indeed",
+      "title": "Indeed"
     },
     {
       "name": "instagram",
@@ -249,6 +277,10 @@ window.ICON_DATA = {
       "title": "Medium"
     },
     {
+      "name": "meetup",
+      "title": "Meetup"
+    },
+    {
       "name": "messenger",
       "title": "Messenger"
     },
@@ -267,6 +299,10 @@ window.ICON_DATA = {
     {
       "name": "newsletter",
       "title": "Newsletter"
+    },
+    {
+      "name": "nextdoor",
+      "title": "Nextdoor"
     },
     {
       "name": "npm",
@@ -377,6 +413,10 @@ window.ICON_DATA = {
       "title": "Support"
     },
     {
+      "name": "teams",
+      "title": "Microsoft Teams"
+    },
+    {
       "name": "telegram",
       "title": "Telegram"
     },
@@ -387,6 +427,14 @@ window.ICON_DATA = {
     {
       "name": "tiktok",
       "title": "TikTok"
+    },
+    {
+      "name": "tripadvisor",
+      "title": "Tripadvisor"
+    },
+    {
+      "name": "trustpilot",
+      "title": "Trustpilot"
     },
     {
       "name": "tumblr",
