@@ -321,8 +321,16 @@ window.ICON_DATA = {
       "title": "Search"
     },
     {
+      "name": "shopify",
+      "title": "Shopify"
+    },
+    {
       "name": "signal",
       "title": "Signal"
+    },
+    {
+      "name": "slack",
+      "title": "Slack"
     },
     {
       "name": "slashdot",
@@ -355,6 +363,10 @@ window.ICON_DATA = {
     {
       "name": "store",
       "title": "Store"
+    },
+    {
+      "name": "stripe",
+      "title": "Stripe"
     },
     {
       "name": "substack",
