@@ -49,6 +49,10 @@ window.ICON_DATA = {
       "title": "Behance"
     },
     {
+      "name": "bilibili",
+      "title": "Bilibili"
+    },
+    {
       "name": "blogger",
       "title": "Blogger"
     },
@@ -193,6 +197,10 @@ window.ICON_DATA = {
       "title": "Kaggle"
     },
     {
+      "name": "kakaotalk",
+      "title": "KakaoTalk"
+    },
+    {
       "name": "kick",
       "title": "Kick"
     },
@@ -207,6 +215,10 @@ window.ICON_DATA = {
     {
       "name": "lastfm",
       "title": "Last.fm"
+    },
+    {
+      "name": "line",
+      "title": "LINE"
     },
     {
       "name": "link",
@@ -313,10 +325,6 @@ window.ICON_DATA = {
       "title": "Signal"
     },
     {
-      "name": "skype",
-      "title": "Skype"
-    },
-    {
       "name": "slashdot",
       "title": "Slashdot"
     },
@@ -409,12 +417,20 @@ window.ICON_DATA = {
       "title": "Vimeo"
     },
     {
+      "name": "vk",
+      "title": "VK"
+    },
+    {
       "name": "waze",
       "title": "Waze"
     },
     {
       "name": "website",
       "title": "Website"
+    },
+    {
+      "name": "weibo",
+      "title": "Weibo"
     },
     {
       "name": "whatsapp",
@@ -441,6 +457,10 @@ window.ICON_DATA = {
       "title": "X"
     },
     {
+      "name": "xiaohongshu",
+      "title": "Xiaohongshu"
+    },
+    {
       "name": "xing",
       "title": "XING"
     },
@@ -455,6 +475,10 @@ window.ICON_DATA = {
     {
       "name": "youtube",
       "title": "YouTube"
+    },
+    {
+      "name": "zalo",
+      "title": "Zalo"
     },
     {
       "name": "zoom",
