@@ -13,6 +13,10 @@ window.ICON_DATA = {
   ],
   "icons": [
     {
+      "name": "500px",
+      "title": "500px"
+    },
+    {
       "name": "ai",
       "title": "AI"
     },
@@ -29,8 +33,16 @@ window.ICON_DATA = {
       "title": "Apple"
     },
     {
+      "name": "applemusic",
+      "title": "Apple Music"
+    },
+    {
       "name": "applepodcasts",
       "title": "Apple Podcasts"
+    },
+    {
+      "name": "bandcamp",
+      "title": "Bandcamp"
     },
     {
       "name": "behance",
@@ -71,6 +83,10 @@ window.ICON_DATA = {
     {
       "name": "codeberg",
       "title": "Codeberg"
+    },
+    {
+      "name": "codepen",
+      "title": "CodePen"
     },
     {
       "name": "comments",
@@ -141,6 +157,14 @@ window.ICON_DATA = {
       "title": "GitLab"
     },
     {
+      "name": "gofundme",
+      "title": "GoFundMe"
+    },
+    {
+      "name": "goodreads",
+      "title": "Goodreads"
+    },
+    {
       "name": "google",
       "title": "Google"
     },
@@ -171,6 +195,10 @@ window.ICON_DATA = {
     {
       "name": "kick",
       "title": "Kick"
+    },
+    {
+      "name": "kickstarter",
+      "title": "Kickstarter"
     },
     {
       "name": "kofi",
@@ -211,6 +239,10 @@ window.ICON_DATA = {
     {
       "name": "messenger",
       "title": "Messenger"
+    },
+    {
+      "name": "mixcloud",
+      "title": "Mixcloud"
     },
     {
       "name": "mobile",
@@ -347,6 +379,10 @@ window.ICON_DATA = {
     {
       "name": "twitter",
       "title": "Twitter"
+    },
+    {
+      "name": "unsplash",
+      "title": "Unsplash"
     },
     {
       "name": "upwork",
