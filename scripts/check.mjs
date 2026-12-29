@@ -7,8 +7,9 @@
 //   - src/icons.json: valid fields, in the canonical format writeManifest() produces
 //   - src/svg/: one valid normalized glyph per non-legacy icon, no extras;
 //     glyphs from Simple Icons or Font Awesome must match a fresh import
-//   - icons/: every icon in every size, nothing extra, square at the folder's
-//     size, and no see-through pixels inside the shape
+//   - icons/: every icon in every style and size, nothing extra, square at the
+//     folder's size. Filled shapes have no see-through pixels inside; outlines
+//     have an unbroken ring with a clear gap between it and the glyph
 //
 // It doesn't check that the PNGs match the sources: CI does that by running
 // npm run build and failing if anything changed.
@@ -17,7 +18,7 @@ import { PNG } from 'pngjs';
 import { at, readManifest, formatManifest, FIELD_ORDER } from './lib/manifest.mjs';
 import { resolveSource } from './lib/sources.mjs';
 import { normalize, validateGlyph } from './lib/normalize.mjs';
-import { sizes, legacySizes, styles } from '../src/config.mjs';
+import { styles } from '../src/config.mjs';
 
 const problems = [];
 const fail = (where, msg) => problems.push(`${where}: ${msg}`);
@@ -67,15 +68,28 @@ for (const f of list('src/svg')) {
 }
 
 // --- PNGs -----------------------------------------------------------------
-// Pixels this far inside the shape's edge must be fully opaque.
-const INSET = 3;
-function inside(shape, x, y, px) {
-  if (shape === 'circle') return Math.hypot(x - (px - 1) / 2, y - (px - 1) / 2) <= px / 2 - INSET;
-  throw new Error(`no transparency check for shape "${shape}"`);
-}
+// Each returns a problem for the pixel r px from the center with the given
+// alpha, or undefined. Pixels on an edge are partly covered, so they're skipped.
+const INSET = 3; // px inside a filled shape's edge
+const EDGE = 0.75; // px either side of a ring's edge
+const GAP = 2; // minimum space between ring and glyph, in % of the icon
+const pixelChecks = {
+  circle(r, alpha, px) {
+    if (r <= px / 2 - INSET && alpha < 250) return 'see-through pixel(s) inside the circle';
+  },
+  'circle-outline'(r, alpha, px, { stroke }) {
+    const inner = px * (50 - stroke) / 100;
+    if (r >= inner + EDGE && r <= px / 2 - EDGE && alpha < 250) return 'see-through pixel(s) in the ring';
+    if (r <= inner - EDGE && r >= inner - EDGE - Math.max(1, px * GAP / 100) && alpha > 0) return 'pixel(s) where the glyph is too close to the ring';
+  },
+};
 
 let checked = 0;
+for (const dir of list('icons')) if (!styles[dir]) fail(`icons/${dir}`, 'not a style in src/config.mjs');
 for (const [styleName, style] of Object.entries(styles)) {
+  const { sizes, legacySizes = [] } = style;
+  const pixelCheck = pixelChecks[style.shape];
+  if (!pixelCheck) throw new Error(`no pixel check for shape "${style.shape}"`);
   const base = `icons/${styleName}`;
   for (const [name, icon] of Object.entries(manifest)) {
     for (const px of icon.legacy ? legacySizes : sizes) {
@@ -84,22 +98,24 @@ for (const [styleName, style] of Object.entries(styles)) {
   }
   for (const dir of list(base)) {
     const px = Number(dir.match(/^(\d+)px$/)?.[1]);
-    if (!sizes.includes(px)) { fail(`${base}/${dir}`, 'not a size in src/config.mjs'); continue; }
+    if (!sizes.includes(px)) { fail(`${base}/${dir}`, 'not a size of this style in src/config.mjs'); continue; }
     for (const f of list(`${base}/${dir}`)) {
       const where = `${base}/${dir}/${f}`;
       const icon = manifest[f.replace(/\.png$/, '')];
       if (!f.endsWith('.png') || !icon) { fail(where, 'not an icon in src/icons.json'); continue; }
-      if (icon.legacy && !legacySizes.includes(px)) { fail(where, 'legacy icons exist only in the v1.0.0 sizes'); continue; }
+      if (icon.legacy && !legacySizes.includes(px)) { fail(where, 'legacy icons exist only in the v1.0.0 style and sizes'); continue; }
 
       let img;
       try { img = PNG.sync.read(readFileSync(at(where))); } catch (e) { fail(where, `unreadable PNG: ${e.message}`); continue; }
       checked++;
       if (img.width !== px || img.height !== px) { fail(where, `is ${img.width}×${img.height}, expected ${px}×${px}`); continue; }
-      let holes = 0;
+      const found = {};
       for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) {
-        if (inside(style.shape, x, y, px) && img.data[(y * px + x) * 4 + 3] < 250) holes++;
+        const r = Math.hypot(x - (px - 1) / 2, y - (px - 1) / 2);
+        const problem = pixelCheck(r, img.data[(y * px + x) * 4 + 3], px, style);
+        if (problem) found[problem] = (found[problem] ?? 0) + 1;
       }
-      if (holes) fail(where, `${holes} see-through pixel(s) inside the ${style.shape}`);
+      for (const [problem, count] of Object.entries(found)) fail(where, `${count} ${problem}`);
     }
   }
 }

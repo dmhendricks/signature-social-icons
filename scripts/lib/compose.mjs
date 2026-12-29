@@ -19,19 +19,24 @@ export function readGlyph(name) {
 }
 
 export function compose(icon, glyph, style) {
-  const size = icon.size ?? style.glyphSize;
+  const size = (icon.size ?? style.glyphSize) * (style.glyphScale ?? 1);
   const [dx, dy] = icon.offset ?? [0, 0];
   const k = size / 24;
   const tx = 50 + dx - 12 * k;
   const ty = 50 + dy - 12 * k;
 
-  let shape;
-  if (style.shape === 'circle') shape = `<circle cx="50" cy="50" r="50" fill="${icon.color}"/>`;
-  else throw new Error(`unknown shape "${style.shape}"`);
+  let shape, fill;
+  if (style.shape === 'circle') {
+    shape = `<circle cx="50" cy="50" r="50" fill="${icon.color}"/>`;
+    fill = icon.fg ?? '#fff';
+  } else if (style.shape === 'circle-outline') {
+    shape = `<circle cx="50" cy="50" r="${50 - style.stroke / 2}" fill="none" stroke="${icon.color}" stroke-width="${style.stroke}"/>`;
+    fill = icon.color;
+  } else throw new Error(`unknown shape "${style.shape}"`);
 
   const rule = glyph.fillRule === 'nonzero' ? '' : ` fill-rule="${glyph.fillRule}"`;
   return `<svg xmlns="${NS}" viewBox="0 0 100 100">${shape}`
-    + `<path transform="translate(${round(tx)} ${round(ty)}) scale(${round(k)})" fill="${icon.fg ?? '#fff'}"${rule} d="${glyph.d}"/></svg>`;
+    + `<path transform="translate(${round(tx)} ${round(ty)}) scale(${round(k)})" fill="${fill}"${rule} d="${glyph.d}"/></svg>`;
 }
 
 export function renderPng(svg, px) {

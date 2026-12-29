@@ -10,22 +10,22 @@
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { at, readManifest } from './lib/manifest.mjs';
-import { sizes, styles } from '../src/config.mjs';
+import { styles } from '../src/config.mjs';
 
 const out = at('_site');
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 
-const LOCAL = "const LOCAL = '../icons/round-flat-filled/';";
+const LOCAL = "const LOCAL = '../icons/';";
 const page = readFileSync(at('demo/icons.html'), 'utf8');
 if (page.split(LOCAL).length !== 2) throw new Error(`demo/icons.html must contain exactly one line: ${LOCAL}`);
-writeFileSync(join(out, 'index.html'), page.replace(LOCAL, "const LOCAL = 'icons/round-flat-filled/';"));
+writeFileSync(join(out, 'index.html'), page.replace(LOCAL, "const LOCAL = 'icons/';"));
 copyFileSync(at('demo/icons-data.js'), join(out, 'icons-data.js'));
 copyFileSync(at('demo/signature-example.html'), join(out, 'signature-example.html'));
 
 let copied = 0;
 const names = Object.entries(readManifest()).filter(([, i]) => !i.legacy).map(([name]) => name);
-for (const style of Object.keys(styles)) {
+for (const [style, { sizes }] of Object.entries(styles)) {
   for (const px of sizes) {
     const dir = join(out, 'icons', style, `${px}px`);
     mkdirSync(dir, { recursive: true });

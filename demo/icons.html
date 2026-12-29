@@ -32,7 +32,6 @@
 	}
 	.bar { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
 	h1 { font-size: 16px; margin: 0 auto 0 0; font-weight: 650; letter-spacing: -.01em; }
-	h1 small { color: var(--muted); font-weight: 400; margin-left: 6px; }
 	.group { display: flex; align-items: center; gap: 8px; }
 	.group > span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 	.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
@@ -104,7 +103,12 @@
 
 <header>
 	<div class="bar">
-		<h1>Signature Social Icons <small>round-flat-filled</small></h1>
+		<h1>Signature Social Icons</h1>
+
+		<div class="group">
+			<span>Style</span>
+			<select id="style" aria-label="Style"></select>
+		</div>
 
 		<div class="group">
 			<span>Background</span>
@@ -118,7 +122,7 @@
 
 		<div class="group">
 			<span>Size</span>
-			<select id="size"></select>
+			<select id="size" aria-label="Size"></select>
 		</div>
 
 		<input type="search" id="q" placeholder="Filter icons…" aria-label="Filter icons">
@@ -131,7 +135,7 @@
 </header>
 
 <main>
-	<p class="hint">These are the newest icons, from the <code>main</code> branch. Copied links use the latest release<span id="latest"></span>, which may not include every icon or size shown here yet. <a href="https://github.com/dmhendricks/signature-social-icons">Usage and source on GitHub</a> · <a href="signature-example.html">Signature example</a></p>
+	<p class="hint">These are the newest icons, from the <code>main</code> branch. Copied links use the latest release<span id="latest"></span>, which may not include every icon, style or size shown here yet. <a href="https://github.com/dmhendricks/signature-social-icons">Usage and source on GitHub</a> · <a href="signature-example.html">Signature example</a></p>
 	<p class="hint">Click an icon to copy its jsDelivr URL. Shortcuts: <kbd>L</kbd> light, <kbd>D</kbd> dark, <kbd>B</kbd> both, <kbd>C</kbd> checker, <kbd>T</kbd> page theme, <kbd>/</kbd> filter.</p>
 	<div class="grid" id="grid"></div>
 	<p class="empty" id="empty">No icons match.</p>
@@ -141,28 +145,34 @@
 
 <script src="icons-data.js"></script>
 <script>
-	const { icons: ICONS, sizes: SIZES } = window.ICON_DATA;
+	const { icons: ICONS, styles: STYLES } = window.ICON_DATA;
 	const CDN = 'https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons';
-	const LOCAL = '../icons/round-flat-filled/';
+	const LOCAL = '../icons/';
 	let version = ''; // '@x.y.z' once the latest release is known
 
 	const $ = id => document.getElementById(id);
 	const root = document.documentElement;
 	const grid = $('grid');
 	const saved = JSON.parse(localStorage.getItem('ssi-demo') || '{}');
-	const { bg, theme, size } = Object.assign({ bg: 'pair', theme: 'dark', size: '50' }, saved);
-	const state = { bg, theme, size };
+	const { bg, theme, style, size } = Object.assign({ bg: 'pair', theme: 'dark', style: '', size: 50 }, saved);
+	const state = { bg, theme, style, size: +size || 50 };
 
-	if (!SIZES.includes(+state.size)) state.size = '50';
+	if (!STYLES.some(s => s.slug === state.style)) state.style = STYLES[0].slug;
 	if (!['light', 'dark', 'pair', 'checker'].includes(state.bg)) state.bg = 'pair';
-	$('size').innerHTML = SIZES.map(px => `<option>${px}</option>`).join('');
+	$('style').innerHTML = STYLES.map(s => `<option>${s.slug}</option>`).join('');
+
+	// Styles come in different sizes. state.size is the size last picked; if the
+	// current style doesn't have it, show the nearest one it does have.
+	const sizes = () => STYLES.find(s => s.slug === state.style).sizes;
+	const shownSize = () => sizes().reduce((a, b) => Math.abs(b - state.size) < Math.abs(a - state.size) ? b : a);
+	const path = name => `${state.style}/${shownSize()}px/${name}.png`;
 
 	function save() { localStorage.setItem('ssi-demo', JSON.stringify(state)); }
 
 	function render() {
-		const px = state.size;
+		const px = shownSize();
 		root.style.setProperty('--shown', px);
-		const img = n => `<img src="${LOCAL}${px}px/${n}.png" width="${px}" height="${px}" alt="${n}" loading="lazy">`;
+		const img = n => `<img src="${LOCAL}${path(n)}" width="${px}" height="${px}" alt="${n}" loading="lazy">`;
 		grid.innerHTML = ICONS.map(({ name: n, title }) => `
 			<div class="card" tabindex="0" data-name="${n}" title="${title}: ${n}.png">
 				<div class="swatch single">${img(n)}</div>
@@ -191,18 +201,21 @@
 		document.body.dataset.bg = state.bg;
 		setSeg('bg', state.bg);
 		setSeg('theme', state.theme);
-		$('size').value = state.size;
+		$('style').value = state.style;
+		$('size').innerHTML = sizes().map(px => `<option>${px}</option>`).join('');
+		$('size').value = shownSize();
 		save();
 	}
 
 	$('bg').addEventListener('click', e => { if (e.target.dataset.v) { state.bg = e.target.dataset.v; apply(); } });
 	$('theme').addEventListener('click', e => { if (e.target.dataset.v) { state.theme = e.target.dataset.v; apply(); } });
-	$('size').addEventListener('change', e => { state.size = e.target.value; apply(); render(); });
+	$('style').addEventListener('change', e => { state.style = e.target.value; apply(); render(); });
+	$('size').addEventListener('change', e => { state.size = +e.target.value; apply(); render(); });
 	$('q').addEventListener('input', filter);
 
 	let toastTimer;
 	function copy(card) {
-		const url = `${CDN}${version}/icons/round-flat-filled/${state.size}px/${card.dataset.name}.png`;
+		const url = `${CDN}${version}/icons/${path(card.dataset.name)}`;
 		navigator.clipboard?.writeText(url);
 		card.classList.add('flash');
 		setTimeout(() => card.classList.remove('flash'), 900);

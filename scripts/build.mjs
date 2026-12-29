@@ -1,5 +1,5 @@
-// Render PNGs for every non-legacy icon in src/icons.json, in every style and
-// size from src/config.mjs, and compress them losslessly (oxipng, bundled in
+// Render PNGs for every non-legacy icon in src/icons.json, in every style from
+// src/config.mjs and that style's sizes, and compress them losslessly (oxipng, bundled in
 // @napi-rs/image, so no separate install; its version is pinned in package-lock.json).
 //
 // Usage:
@@ -14,7 +14,7 @@ import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { at, tidyManifest } from './lib/manifest.mjs';
 import { readGlyph, compose, renderPng } from './lib/compose.mjs';
-import { sizes, styles } from '../src/config.mjs';
+import { styles } from '../src/config.mjs';
 import imageLib from '@napi-rs/image';
 
 const { losslessCompressPng } = imageLib;
@@ -33,7 +33,7 @@ for (const [name, icon] of Object.entries(manifest)) {
   const glyph = readGlyph(name);
   for (const [styleName, style] of Object.entries(styles)) {
     const svg = compose(icon, glyph, style);
-    for (const px of sizes) jobs.push({ svg, px, dir: join(outDir, styleName, `${px}px`), file: `${name}.png` });
+    for (const px of style.sizes) jobs.push({ svg, px, dir: join(outDir, styleName, `${px}px`), file: `${name}.png` });
   }
 }
 
@@ -52,10 +52,10 @@ async function worker() {
 await Promise.all(Array.from({ length: availableParallelism() }, worker));
 console.log(`${written} written, ${unchanged} unchanged`);
 
-// Icon list for demo/icons.html. Legacy icons are left out: they stay
+// Style and icon lists for demo/icons.html. Legacy icons are left out: they stay
 // available for existing signatures but aren't offered to new users.
 const data = {
-  sizes,
+  styles: Object.entries(styles).map(([slug, { sizes }]) => ({ slug, sizes })),
   icons: Object.entries(manifest).filter(([, i]) => !i.legacy).map(([name, i]) => ({ name, title: i.title })),
 };
 const dataFile = at('demo/icons-data.js');
