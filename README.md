@@ -14,7 +14,7 @@ Example linking to Facebook icon via jsDelivr:
 
 ```html
 <a href="https://facebook.com/">
-  <img src="https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/50px/facebook.png" alt="Facebook" title="Facebook" width="25" height="25" />
+  <img src="https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.0.0/icons/round-flat-filled/50px/facebook.png" alt="Facebook" title="Facebook" width="25" height="25" />
 </a>
 ```
 
@@ -28,15 +28,11 @@ Icons are available at 35, 40, 45, 50, 55, 60, 65, 128 and 256px. For sharp icon
 
 ### Versions
 
-URLs without a version, like the one above, serve the latest release, not `main`, so changes on `main` don't reach them until a new release is tagged. jsDelivr caches them for up to 7 days, so a new release can take a week to reach every signature.
-
-**Pinning a version is recommended.** A pinned URL always serves the same file, so a later release can't change how your icons look or break them by renaming or removing a file:
-
-```
-https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.0.0/icons/round-flat-filled/50px/facebook.png
-```
+The `@2.0.0` in the example above pins the URL to that release. **Pinning a version is recommended.** A pinned URL always serves the same file, so a later release can't change how your icons look or break them by renaming or removing a file. See [Releases](https://github.com/dmhendricks/signature-social-icons/releases) for the available versions.
 
 `@1.0.0` is the original icon set, before the icons were rebuilt from SVG.
+
+URLs without the `@` and version also work. They serve the latest release, not `main`, so changes on `main` don't reach them until a new release is tagged. jsDelivr caches them for up to 7 days, so a new release can take a week to reach every signature.
 
 ### Discontinued services
 

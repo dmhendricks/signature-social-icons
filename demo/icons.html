@@ -131,7 +131,7 @@
 </header>
 
 <main>
-	<p class="hint">These are the newest icons, from the <code>main</code> branch. Copied links are version-less, so they serve the latest release<span id="latest"></span>, which may not include every icon or size shown here yet. <a href="https://github.com/dmhendricks/signature-social-icons">Usage and source on GitHub</a> · <a href="signature-example.html">Signature example</a></p>
+	<p class="hint">These are the newest icons, from the <code>main</code> branch. Copied links use the latest release<span id="latest"></span>, which may not include every icon or size shown here yet. <a href="https://github.com/dmhendricks/signature-social-icons">Usage and source on GitHub</a> · <a href="signature-example.html">Signature example</a></p>
 	<p class="hint">Click an icon to copy its jsDelivr URL. Shortcuts: <kbd>L</kbd> light, <kbd>D</kbd> dark, <kbd>B</kbd> both, <kbd>C</kbd> checker, <kbd>T</kbd> page theme, <kbd>/</kbd> filter.</p>
 	<div class="grid" id="grid"></div>
 	<p class="empty" id="empty">No icons match.</p>
@@ -142,8 +142,9 @@
 <script src="icons-data.js"></script>
 <script>
 	const { icons: ICONS, sizes: SIZES } = window.ICON_DATA;
-	const CDN = 'https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons/icons/round-flat-filled/';
+	const CDN = 'https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons';
 	const LOCAL = '../icons/round-flat-filled/';
+	let version = ''; // '@x.y.z' once the latest release is known
 
 	const $ = id => document.getElementById(id);
 	const root = document.documentElement;
@@ -201,7 +202,7 @@
 
 	let toastTimer;
 	function copy(card) {
-		const url = `${CDN}${state.size}px/${card.dataset.name}.png`;
+		const url = `${CDN}${version}/icons/round-flat-filled/${state.size}px/${card.dataset.name}.png`;
 		navigator.clipboard?.writeText(url);
 		card.classList.add('flash');
 		setTimeout(() => card.classList.remove('flash'), 900);
@@ -227,10 +228,11 @@
 	apply();
 	render();
 
-	// The release that version-less CDN links currently serve.
+	// Pin copied links to the latest release. If this lookup fails they stay
+	// version-less, which serves the latest release too.
 	fetch('https://data.jsdelivr.com/v1/packages/gh/dmhendricks/signature-social-icons/resolved?specifier=latest')
 		.then(r => r.ok ? r.json() : null)
-		.then(d => { if (d?.version) $('latest').textContent = ` (v${d.version})`; })
+		.then(d => { if (d?.version) { version = `@${d.version}`; $('latest').textContent = ` (v${d.version})`; } })
 		.catch(() => {});
 </script>
 </body>
