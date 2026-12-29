@@ -24,7 +24,7 @@ Please **DO NOT** link to the file directly on GitHub. Please use a CDN, as show
 
 ### Sizes
 
-Icons are available at 35, 40, 45, 50, 55, 60, 65, 128 and 256px. For sharp icons on high-DPI screens, use an image twice the size it's displayed at, as in the example above (50px shown at 25px).
+Icons are available at 35, 40, 45, 50, 55, 60, 65, 96, 128 and 256px. For sharp icons on high-DPI screens, use an image twice the size it's displayed at, as in the example above (50px shown at 25px).
 
 ### Versions
 

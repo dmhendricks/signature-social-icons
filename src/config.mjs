@@ -1,5 +1,5 @@
 // Build settings: output sizes (px) and icon styles.
-export const sizes = [35, 40, 45, 50, 55, 60, 65, 128, 256];
+export const sizes = [35, 40, 45, 50, 55, 60, 65, 96, 128, 256];
 
 // Legacy icons aren't rebuilt: they exist only in the sizes v1.0.0 shipped.
 export const legacySizes = [35, 40, 45, 50, 55, 60, 65];
