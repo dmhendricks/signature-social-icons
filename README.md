@@ -58,8 +58,6 @@ Icons for services that have shut down or are rarely used (Vine, Google+, Delici
 - [Microsoft Teams](https://www.streamlinehq.com/icons/download/microsoft-teams--29335) from [Streamline](https://www.streamlinehq.com) (Bootstrap Icons set), used under Streamline's free license, which requires this link: teams. The glyph was recolored, resized and, in some styles, placed on a circle or square.
 - [Simple Icons](https://simpleicons.org) 16.41.0, licensed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): most other brand icons.
 
-All brand names and logos are trademarks of their respective owners.
-
 ### Development
 
 The PNGs are generated from the sources in `src/`. Requires Node.js 20 or later.
@@ -92,3 +90,5 @@ CI runs `npm run check` on every push and pull request, then rebuilds the icons 
 ### License
 
 This repository is licensed under [GPL-3.0](LICENSE). The Font Awesome and Noun Project glyphs it includes remain under their CC BY licenses (see [Credits](#credits)).
+
+All product names, logos and brands are trademarks or registered trademarks of their respective owners. They are used here for identification only, and their use doesn't imply any affiliation with or endorsement by those owners. The license above doesn't grant any rights to these trademarks.
