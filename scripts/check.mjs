@@ -74,10 +74,12 @@ for (const f of list('src/svg')) {
 const INSET = 3; // px inside a filled shape's edge
 const EDGE = 0.75; // px either side of a ring's edge
 const GAP = 2; // minimum space between ring and glyph, in % of the icon
+const filledCircle = (r, alpha, px) => {
+  if (r <= px / 2 - INSET && alpha < 250) return 'see-through pixel(s) inside the circle';
+};
 const pixelChecks = {
-  circle(r, alpha, px) {
-    if (r <= px / 2 - INSET && alpha < 250) return 'see-through pixel(s) inside the circle';
-  },
+  circle: filledCircle,
+  'circle-tint': filledCircle,
   'circle-outline'(r, alpha, px, { stroke }) {
     const inner = px * (50 - stroke) / 100;
     if (r >= inner + EDGE && r <= px / 2 - EDGE && alpha < 250) return 'see-through pixel(s) in the ring';

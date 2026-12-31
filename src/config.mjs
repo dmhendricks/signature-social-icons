@@ -1,7 +1,8 @@
 // Icon styles. Each one is rendered to icons/<style>/<size>px/.
 //
 //   shape        'circle' (white glyph on a filled circle), 'circle-outline'
-//                (ring and glyph in the icon's color, see-through elsewhere)
+//                (ring and glyph in the icon's color, see-through elsewhere),
+//                'circle-tint' (glyph in the icon's color on a pale circle)
 //                or 'none' (just the glyph in the icon's color, always centered:
 //                "offset" only balances a glyph inside a shape)
 //   sizes        output sizes in px
@@ -13,6 +14,8 @@
 //   glyphScale   multiplies every glyph's size in this style (default 1)
 //   glyphMax     largest glyph size after scaling, in % of the icon
 //   stroke       ring thickness, in % of the icon (circle-outline only)
+//   tint         how much of the icon's color to mix into the white circle,
+//                from 0 to 1 (circle-tint only)
 //
 // The demo lists styles in this order and opens on the first.
 export const styles = {
@@ -34,6 +37,12 @@ export const styles = {
     glyphSize: 48,
     glyphScale: 1.75,
     glyphMax: 98,
+    sizes: [50, 96, 128, 256],
+  },
+  'circle-tint-multicolor': {
+    shape: 'circle-tint',
+    glyphSize: 48,
+    tint: 0.15,
     sizes: [50, 96, 128, 256],
   },
 };

@@ -29,6 +29,7 @@ Please **DO NOT** link to the file directly on GitHub. Please use a CDN, as show
 | `round-flat-filled` | White logo on a filled circle in the brand color | 35, 40, 45, 50, 55, 60, 65, 96, 128, 256 |
 | `circle-outline-multicolor` | Ring and logo in the brand color, transparent background | 50, 96, 128, 256 |
 | `glyph-only-multicolor` | Just the logo in the brand color, transparent background | 50, 96, 128, 256 |
+| `circle-tint-multicolor` | Logo in the brand color on a pale circle of the same color | 50, 96, 128, 256 |
 
 The style and size are both part of the URL: `icons/<style>/<size>px/<name>.png`. Pick a style in the [icon preview](https://dmhendricks.github.io/signature-social-icons/) to see every icon in it.
 

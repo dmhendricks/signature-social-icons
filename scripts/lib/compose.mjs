@@ -10,6 +10,10 @@ const NS = 'http://www.w3.org/2000/svg';
 export const RESVG_OPTIONS = { font: { loadSystemFonts: false } };
 const round = n => Math.round(n * 1000) / 1000;
 
+// Mix a #rrggbb color into white: 0 gives white, 1 the color itself.
+const tinted = (hex, amount) => '#' + [1, 3, 5]
+  .map(i => Math.round(255 - (255 - parseInt(hex.slice(i, i + 2), 16)) * amount).toString(16).padStart(2, '0')).join('');
+
 export function readGlyph(name) {
   const svg = readFileSync(at('src/svg', `${name}.svg`), 'utf8');
   const d = svg.match(/<path\b[^>]*\bd="([^"]+)"/)?.[1];
@@ -31,6 +35,9 @@ export function compose(icon, glyph, style) {
     fill = icon.fg ?? '#fff';
   } else if (style.shape === 'circle-outline') {
     shape = `<circle cx="50" cy="50" r="${50 - style.stroke / 2}" fill="none" stroke="${icon.color}" stroke-width="${style.stroke}"/>`;
+    fill = icon.color;
+  } else if (style.shape === 'circle-tint') {
+    shape = `<circle cx="50" cy="50" r="50" fill="${tinted(icon.color, style.tint)}"/>`;
     fill = icon.color;
   } else if (style.shape === 'none') {
     shape = '';

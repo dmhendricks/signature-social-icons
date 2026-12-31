@@ -33,6 +33,15 @@ window.ICON_DATA = {
         128,
         256
       ]
+    },
+    {
+      "slug": "circle-tint-multicolor",
+      "sizes": [
+        50,
+        96,
+        128,
+        256
+      ]
     }
   ],
   "icons": [
