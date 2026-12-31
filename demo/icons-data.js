@@ -51,6 +51,33 @@ window.ICON_DATA = {
         128,
         256
       ]
+    },
+    {
+      "slug": "circle-filled-gray",
+      "sizes": [
+        50,
+        96,
+        128,
+        256
+      ]
+    },
+    {
+      "slug": "circle-filled-blue",
+      "sizes": [
+        50,
+        96,
+        128,
+        256
+      ]
+    },
+    {
+      "slug": "glyph-only-gray",
+      "sizes": [
+        50,
+        96,
+        128,
+        256
+      ]
     }
   ],
   "icons": [

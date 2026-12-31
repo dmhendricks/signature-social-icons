@@ -31,6 +31,9 @@ Please **DO NOT** link to the file directly on GitHub. Please use a CDN, as show
 | `glyph-only-multicolor` | Just the logo in the brand color, transparent background | 50, 96, 128, 256 |
 | `circle-tint-multicolor` | Logo in the brand color on a pale circle of the same color | 50, 96, 128, 256 |
 | `square-filled-multicolor` | White logo on a rounded square in the brand color | 50, 96, 128, 256 |
+| `circle-filled-gray` | White logo on a gray circle | 50, 96, 128, 256 |
+| `circle-filled-blue` | White logo on a blue circle | 50, 96, 128, 256 |
+| `glyph-only-gray` | Just the logo in gray, transparent background | 50, 96, 128, 256 |
 
 The style and size are both part of the URL: `icons/<style>/<size>px/<name>.png`. Pick a style in the [icon preview](https://dmhendricks.github.io/signature-social-icons/) to see every icon in it.
 
