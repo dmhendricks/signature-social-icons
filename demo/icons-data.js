@@ -24,6 +24,15 @@ window.ICON_DATA = {
         128,
         256
       ]
+    },
+    {
+      "slug": "glyph-only-multicolor",
+      "sizes": [
+        50,
+        96,
+        128,
+        256
+      ]
     }
   ],
   "icons": [

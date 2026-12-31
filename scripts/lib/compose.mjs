@@ -19,8 +19,8 @@ export function readGlyph(name) {
 }
 
 export function compose(icon, glyph, style) {
-  const size = (icon.size ?? style.glyphSize) * (style.glyphScale ?? 1);
-  const [dx, dy] = icon.offset ?? [0, 0];
+  const size = Math.min((icon.size ?? style.glyphSize) * (style.glyphScale ?? 1), style.glyphMax ?? 100);
+  const [dx, dy] = (style.shape !== 'none' && icon.offset) || [0, 0];
   const k = size / 24;
   const tx = 50 + dx - 12 * k;
   const ty = 50 + dy - 12 * k;
@@ -31,6 +31,9 @@ export function compose(icon, glyph, style) {
     fill = icon.fg ?? '#fff';
   } else if (style.shape === 'circle-outline') {
     shape = `<circle cx="50" cy="50" r="${50 - style.stroke / 2}" fill="none" stroke="${icon.color}" stroke-width="${style.stroke}"/>`;
+    fill = icon.color;
+  } else if (style.shape === 'none') {
+    shape = '';
     fill = icon.color;
   } else throw new Error(`unknown shape "${style.shape}"`);
 

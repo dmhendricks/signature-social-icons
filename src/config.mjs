@@ -1,7 +1,9 @@
 // Icon styles. Each one is rendered to icons/<style>/<size>px/.
 //
-//   shape        'circle' (white glyph on a filled circle) or 'circle-outline'
+//   shape        'circle' (white glyph on a filled circle), 'circle-outline'
 //                (ring and glyph in the icon's color, see-through elsewhere)
+//                or 'none' (just the glyph in the icon's color, always centered:
+//                "offset" only balances a glyph inside a shape)
 //   sizes        output sizes in px
 //   legacySizes  sizes kept for legacy icons, which aren't rebuilt and exist
 //                only where v1.0.0 shipped them. Leave out for newer styles.
@@ -9,6 +11,7 @@
 //                Icons override it with "size" in src/icons.json and shift the
 //                glyph with "offset": [x, y], also in % of the icon.
 //   glyphScale   multiplies every glyph's size in this style (default 1)
+//   glyphMax     largest glyph size after scaling, in % of the icon
 //   stroke       ring thickness, in % of the icon (circle-outline only)
 //
 // The demo lists styles in this order and opens on the first.
@@ -24,6 +27,13 @@ export const styles = {
     glyphSize: 48,
     glyphScale: 0.95,
     stroke: 6,
+    sizes: [50, 96, 128, 256],
+  },
+  'glyph-only-multicolor': {
+    shape: 'none',
+    glyphSize: 48,
+    glyphScale: 1.75,
+    glyphMax: 98,
     sizes: [50, 96, 128, 256],
   },
 };

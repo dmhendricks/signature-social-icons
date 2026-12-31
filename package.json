@@ -1,7 +1,7 @@
 {
   "name": "signature-social-icons",
   "private": true,
-  "description": "Round social media icons for e-mail signatures, generated from SVG sources",
+  "description": "Social media icons for e-mail signatures, generated from SVG sources",
   "type": "module",
   "engines": {
     "node": ">=20"

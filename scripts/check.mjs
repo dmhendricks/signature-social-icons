@@ -9,7 +9,8 @@
 //     glyphs from Simple Icons or Font Awesome must match a fresh import
 //   - icons/: every icon in every style and size, nothing extra, square at the
 //     folder's size. Filled shapes have no see-through pixels inside; outlines
-//     have an unbroken ring with a clear gap between it and the glyph
+//     have an unbroken ring with a clear gap between it and the glyph. Glyphs
+//     without a shape aren't cut off at the image edge
 //
 // It doesn't check that the PNGs match the sources: CI does that by running
 // npm run build and failing if anything changed.
@@ -68,8 +69,8 @@ for (const f of list('src/svg')) {
 }
 
 // --- PNGs -----------------------------------------------------------------
-// Each returns a problem for the pixel r px from the center with the given
-// alpha, or undefined. Pixels on an edge are partly covered, so they're skipped.
+// Each returns a problem for a pixel with the given alpha, r px from the center
+// and edge px from the nearest side of the image, or undefined. Pixels on an edge are partly covered, so they're skipped.
 const INSET = 3; // px inside a filled shape's edge
 const EDGE = 0.75; // px either side of a ring's edge
 const GAP = 2; // minimum space between ring and glyph, in % of the icon
@@ -81,6 +82,9 @@ const pixelChecks = {
     const inner = px * (50 - stroke) / 100;
     if (r >= inner + EDGE && r <= px / 2 - EDGE && alpha < 250) return 'see-through pixel(s) in the ring';
     if (r <= inner - EDGE && r >= inner - EDGE - Math.max(1, px * GAP / 100) && alpha > 0) return 'pixel(s) where the glyph is too close to the ring';
+  },
+  none(r, alpha, px, style, edge) {
+    if (edge === 0 && alpha >= 250) return 'pixel(s) where the glyph is cut off at the edge';
   },
 };
 
@@ -110,11 +114,15 @@ for (const [styleName, style] of Object.entries(styles)) {
       checked++;
       if (img.width !== px || img.height !== px) { fail(where, `is ${img.width}×${img.height}, expected ${px}×${px}`); continue; }
       const found = {};
+      let blank = true;
       for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) {
         const r = Math.hypot(x - (px - 1) / 2, y - (px - 1) / 2);
-        const problem = pixelCheck(r, img.data[(y * px + x) * 4 + 3], px, style);
+        const alpha = img.data[(y * px + x) * 4 + 3];
+        if (alpha >= 250) blank = false;
+        const problem = pixelCheck(r, alpha, px, style, Math.min(x, y, px - 1 - x, px - 1 - y));
         if (problem) found[problem] = (found[problem] ?? 0) + 1;
       }
+      if (blank) fail(where, 'is blank');
       for (const [problem, count] of Object.entries(found)) fail(where, `${count} ${problem}`);
     }
   }
