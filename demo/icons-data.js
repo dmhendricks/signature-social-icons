@@ -42,6 +42,15 @@ window.ICON_DATA = {
         128,
         256
       ]
+    },
+    {
+      "slug": "rounded-square-filled",
+      "sizes": [
+        50,
+        96,
+        128,
+        256
+      ]
     }
   ],
   "icons": [

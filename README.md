@@ -30,6 +30,7 @@ Please **DO NOT** link to the file directly on GitHub. Please use a CDN, as show
 | `circle-outline-multicolor` | Ring and logo in the brand color, transparent background | 50, 96, 128, 256 |
 | `glyph-only-multicolor` | Just the logo in the brand color, transparent background | 50, 96, 128, 256 |
 | `circle-tint-multicolor` | Logo in the brand color on a pale circle of the same color | 50, 96, 128, 256 |
+| `rounded-square-filled` | White logo on a rounded square in the brand color | 50, 96, 128, 256 |
 
 The style and size are both part of the URL: `icons/<style>/<size>px/<name>.png`. Pick a style in the [icon preview](https://dmhendricks.github.io/signature-social-icons/) to see every icon in it.
 
@@ -49,12 +50,12 @@ Icons for services that have shut down or are rarely used (Vine, Google+, Delici
 
 ### Credits
 
-- [Font Awesome Free](https://fontawesome.com) 7.3.1, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): 500px, amazon, blogger, calendar, call, codepen, comments, document, email, facebook, githubsponsors, kaggle, link, linkedin, linktree, mail, mobile, newsletter, pinterest, podcast, portfolio, reddit, search, shopify, skype, slack, sms, steam, store, twitter, vcard, venmo, video, windows, www, yahoo and zoom. The glyphs were recolored, resized and, in some styles, placed on a circle.
-- [AI](https://thenounproject.com/icon/ai-7865720/) by Styfico from [Noun Project](https://thenounproject.com/), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): ai. The glyph was recolored, resized and, in some styles, placed on a circle.
-- [Jam Icons](https://github.com/michaelampr/jam) by Michael Amprimo, licensed [MIT](https://opensource.org/license/mit): fiverr. The glyph was recolored, resized and, in some styles, placed on a circle.
+- [Font Awesome Free](https://fontawesome.com) 7.3.1, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): 500px, amazon, blogger, calendar, call, codepen, comments, document, email, facebook, githubsponsors, kaggle, link, linkedin, linktree, mail, mobile, newsletter, pinterest, podcast, portfolio, reddit, search, shopify, skype, slack, sms, steam, store, twitter, vcard, venmo, video, windows, www, yahoo and zoom. The glyphs were recolored, resized and, in some styles, placed on a circle or square.
+- [AI](https://thenounproject.com/icon/ai-7865720/) by Styfico from [Noun Project](https://thenounproject.com/), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): ai. The glyph was recolored, resized and, in some styles, placed on a circle or square.
+- [Jam Icons](https://github.com/michaelampr/jam) by Michael Amprimo, licensed [MIT](https://opensource.org/license/mit): fiverr. The glyph was recolored, resized and, in some styles, placed on a circle or square.
 - [Customer Service Headset](https://www.svgrepo.com/svg/146480/customer-service-headset) from [SVG Repo](https://www.svgrepo.com), [SVG Repo License](https://www.svgrepo.com/page/licensing/#SVG%20Repo): support. Attribution isn't required; credited as a courtesy.
-- [MingCute](https://mingcute.com) (Kakao Talk), licensed [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0): kakaotalk. The K was placed in an outlined speech bubble, recolored, resized and, in some styles, placed on a circle.
-- [Microsoft Teams](https://www.streamlinehq.com/icons/download/microsoft-teams--29335) from [Streamline](https://www.streamlinehq.com) (Bootstrap Icons set), used under Streamline's free license, which requires this link: teams. The glyph was recolored, resized and, in some styles, placed on a circle.
+- [MingCute](https://mingcute.com) (Kakao Talk), licensed [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0): kakaotalk. The K was placed in an outlined speech bubble, recolored, resized and, in some styles, placed on a circle or square.
+- [Microsoft Teams](https://www.streamlinehq.com/icons/download/microsoft-teams--29335) from [Streamline](https://www.streamlinehq.com) (Bootstrap Icons set), used under Streamline's free license, which requires this link: teams. The glyph was recolored, resized and, in some styles, placed on a circle or square.
 - [Simple Icons](https://simpleicons.org) 16.41.0, licensed [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): most other brand icons.
 
 All brand names and logos are trademarks of their respective owners.

@@ -33,6 +33,9 @@ export function compose(icon, glyph, style) {
   if (style.shape === 'circle') {
     shape = `<circle cx="50" cy="50" r="50" fill="${icon.color}"/>`;
     fill = icon.fg ?? '#fff';
+  } else if (style.shape === 'rounded-square') {
+    shape = `<rect width="100" height="100" rx="${style.radius}" fill="${icon.color}"/>`;
+    fill = icon.fg ?? '#fff';
   } else if (style.shape === 'circle-outline') {
     shape = `<circle cx="50" cy="50" r="${50 - style.stroke / 2}" fill="none" stroke="${icon.color}" stroke-width="${style.stroke}"/>`;
     fill = icon.color;

@@ -70,7 +70,7 @@ for (const f of list('src/svg')) {
 
 // --- PNGs -----------------------------------------------------------------
 // Each returns a problem for a pixel with the given alpha, r px from the center
-// and edge px from the nearest side of the image, or undefined. Pixels on an edge are partly covered, so they're skipped.
+// and ex, ey px from the nearest side and top or bottom, or undefined. Pixels on an edge are partly covered, so they're skipped.
 const INSET = 3; // px inside a filled shape's edge
 const EDGE = 0.75; // px either side of a ring's edge
 const GAP = 2; // minimum space between ring and glyph, in % of the icon
@@ -80,13 +80,18 @@ const filledCircle = (r, alpha, px) => {
 const pixelChecks = {
   circle: filledCircle,
   'circle-tint': filledCircle,
+  'rounded-square'(r, alpha, px, { radius }, ex, ey) {
+    const corner = px * radius / 100;
+    const depth = ex < corner && ey < corner ? corner - Math.hypot(corner - ex, corner - ey) : Math.min(ex, ey);
+    if (depth >= INSET && alpha < 250) return 'see-through pixel(s) inside the square';
+  },
   'circle-outline'(r, alpha, px, { stroke }) {
     const inner = px * (50 - stroke) / 100;
     if (r >= inner + EDGE && r <= px / 2 - EDGE && alpha < 250) return 'see-through pixel(s) in the ring';
     if (r <= inner - EDGE && r >= inner - EDGE - Math.max(1, px * GAP / 100) && alpha > 0) return 'pixel(s) where the glyph is too close to the ring';
   },
-  none(r, alpha, px, style, edge) {
-    if (edge === 0 && alpha >= 250) return 'pixel(s) where the glyph is cut off at the edge';
+  none(r, alpha, px, style, ex, ey) {
+    if (Math.min(ex, ey) === 0 && alpha >= 250) return 'pixel(s) where the glyph is cut off at the edge';
   },
 };
 
@@ -121,7 +126,7 @@ for (const [styleName, style] of Object.entries(styles)) {
         const r = Math.hypot(x - (px - 1) / 2, y - (px - 1) / 2);
         const alpha = img.data[(y * px + x) * 4 + 3];
         if (alpha >= 250) blank = false;
-        const problem = pixelCheck(r, alpha, px, style, Math.min(x, y, px - 1 - x, px - 1 - y));
+        const problem = pixelCheck(r, alpha, px, style, Math.min(x, px - 1 - x), Math.min(y, px - 1 - y));
         if (problem) found[problem] = (found[problem] ?? 0) + 1;
       }
       if (blank) fail(where, 'is blank');
