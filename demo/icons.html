@@ -48,6 +48,38 @@
 	input[type="search"] { width: 130px; }
 	.theme-toggle { margin-left: 4px; }
 
+	/* Style picker */
+	.picker { position: relative; }
+	.pick {
+		display: flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; color: var(--ink); background: var(--panel);
+		border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px 5px 6px; cursor: pointer;
+	}
+	.pick::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0 4px; border: solid var(--ink); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+	.pick[aria-expanded="true"] { border-color: var(--accent); }
+	.pick .mini { display: flex; gap: 3px; background: #fff; border-radius: 5px; padding: 2px 4px; }
+	.pick img { display: block; width: 18px; height: 18px; }
+	.menu {
+		position: absolute; top: calc(100% + 8px); left: 0; z-index: 10; width: min(560px, calc(100vw - 40px));
+		max-height: min(70vh, 560px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line);
+		border-radius: 12px; padding: 6px; box-shadow: 0 16px 48px rgba(0,0,0,.45);
+	}
+	.menu[hidden] { display: none; }
+	.opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+	.opt:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+	.opt:has(:checked) { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+	.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+	.opt input { position: absolute; opacity: 0; }
+	.opt b { display: block; font: 600 12.5px ui-monospace, Menlo, monospace; }
+	.opt small { color: var(--muted); font-size: 12px; }
+	.strip { display: flex; flex: none; border-radius: 7px; overflow: hidden; border: 1px solid var(--line); }
+	.strip span { display: flex; gap: 7px; padding: 6px 9px; }
+	.strip span:first-child { background: var(--light-bg); }
+	.strip span:last-child { background: var(--dark-bg); }
+	.strip img { display: block; width: 24px; height: 24px; }
+	@media (max-width: 560px) {
+		.opt { flex-direction: column; align-items: flex-start; }
+	}
+
 	main { max-width: 1200px; margin: 0 auto; padding: 20px; }
 	.hint { color: var(--muted); margin: 0 0 16px; font-size: 13px; }
 	.hint kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
@@ -105,9 +137,10 @@
 	<div class="bar">
 		<h1>Signature Social Icons</h1>
 
-		<div class="group">
+		<div class="group picker" id="style">
 			<span>Style</span>
-			<select id="style" aria-label="Style"></select>
+			<button class="pick" id="pick" aria-expanded="false" aria-controls="menu"></button>
+			<div class="menu" id="menu" role="radiogroup" aria-label="Style" hidden></div>
 		</div>
 
 		<div class="group">
@@ -159,7 +192,39 @@
 
 	if (!STYLES.some(s => s.slug === state.style)) state.style = STYLES[0].slug;
 	if (!['light', 'dark', 'pair', 'checker'].includes(state.bg)) state.bg = 'pair';
-	$('style').innerHTML = STYLES.map(s => `<option>${s.slug}</option>`).join('');
+
+	// Style picker: a dropdown that shows sample icons on light and dark.
+	const SAMPLES = ['email', 'linkedin', 'instagram', 'x'];
+	const range = s => s.length > 1 ? `${s[0]}–${s.at(-1)}px` : `${s[0]}px`;
+	const samples = ({ slug, sizes }, count = SAMPLES.length) => {
+		const px = sizes.find(s => s >= 48) ?? sizes.at(-1); // shown at up to 24px, so sharp at 2x
+		return SAMPLES.slice(0, count).map(n => `<img src="${LOCAL}${slug}/${px}px/${n}.png" alt="">`).join('');
+	};
+	$('menu').innerHTML = STYLES.map(s => `
+		<label class="opt">
+			<input type="radio" name="style" value="${s.slug}">
+			<div><b>${s.slug}</b><small>${range(s.sizes)}</small></div>
+			<div class="strip"><span>${samples(s)}</span><span>${samples(s)}</span></div>
+		</label>`).join('');
+	function openMenu(open) {
+		$('menu').hidden = !open;
+		$('pick').setAttribute('aria-expanded', open);
+		if (!open) return;
+		placeMenu();
+		$('menu').querySelector(':checked').focus();
+	}
+	// Shift the menu left if it would run off the right edge of the window.
+	function placeMenu() {
+		$('menu').style.left = 0;
+		$('menu').style.left = `${Math.min(0, root.clientWidth - 20 - $('menu').getBoundingClientRect().right)}px`;
+	}
+	addEventListener('resize', () => { if (!$('menu').hidden) placeMenu(); });
+	$('pick').addEventListener('click', () => openMenu($('menu').hidden));
+	// A mouse pick closes the menu; arrow keys (detail 0) keep it open to browse.
+	$('menu').addEventListener('click', e => { if (e.target.closest('.opt') && e.detail) setTimeout(() => openMenu(false)); });
+	document.addEventListener('click', e => { if (!e.target.closest('.picker')) openMenu(false); });
+	$('style').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.picker')) openMenu(false); });
+	$('style').addEventListener('keydown', e => { if (['Escape', 'Enter'].includes(e.key) && !$('menu').hidden) { e.preventDefault(); openMenu(false); $('pick').focus(); } });
 
 	// Styles come in different sizes. state.size is the size last picked; if the
 	// current style doesn't have it, show the nearest one it does have.
@@ -201,7 +266,9 @@
 		document.body.dataset.bg = state.bg;
 		setSeg('bg', state.bg);
 		setSeg('theme', state.theme);
-		$('style').value = state.style;
+		$('menu').querySelector(`[value="${state.style}"]`).checked = true;
+		$('pick').innerHTML = `<span class="mini">${samples(STYLES.find(s => s.slug === state.style), 3)}</span>${state.style}`;
+		$('pick').setAttribute('aria-label', `Style: ${state.style}`);
 		$('size').innerHTML = sizes().map(px => `<option>${px}</option>`).join('');
 		$('size').value = shownSize();
 		save();
