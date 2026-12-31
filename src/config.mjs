@@ -47,7 +47,7 @@ export const styles = {
     tint: 0.15,
     sizes: [50, 96, 128, 256],
   },
-  'rounded-square-filled': {
+  'square-filled-multicolor': {
     shape: 'rounded-square',
     glyphSize: 48,
     glyphScale: 1.12,

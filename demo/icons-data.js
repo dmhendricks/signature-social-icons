@@ -44,7 +44,7 @@ window.ICON_DATA = {
       ]
     },
     {
-      "slug": "rounded-square-filled",
+      "slug": "square-filled-multicolor",
       "sizes": [
         50,
         96,
