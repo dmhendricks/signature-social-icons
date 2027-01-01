@@ -14,7 +14,7 @@ Example linking to Facebook icon via jsDelivr:
 
 ```html
 <a href="https://facebook.com/">
-  <img src="https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.0.0/icons/round-flat-filled/50px/facebook.png" alt="Facebook" title="Facebook" width="25" height="25" />
+  <img src="https://cdn.jsdelivr.net/gh/dmhendricks/signature-social-icons@2.1.0/icons/round-flat-filled/50px/facebook.png" alt="Facebook" title="Facebook" width="25" height="25" />
 </a>
 ```
 
@@ -41,7 +41,7 @@ For sharp icons on high-DPI screens, use an image twice the size it's displayed 
 
 ### Versions
 
-The `@2.0.0` in the example above pins the URL to that release. **Pinning a version is recommended.** A pinned URL always serves the same file, so a later release can't change how your icons look or break them by renaming or removing a file. See [Releases](https://github.com/dmhendricks/signature-social-icons/releases) for the available versions.
+The `@2.1.0` in the example above pins the URL to that release. **Pinning a version is recommended.** A pinned URL always serves the same file, so a later release can't change how your icons look or break them by renaming or removing a file. See [Releases](https://github.com/dmhendricks/signature-social-icons/releases) for the available versions.
 
 `@1.0.0` is the original icon set, before the icons were rebuilt from SVG.
 
