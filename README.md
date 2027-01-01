@@ -1,6 +1,6 @@
 # E-mail Signature Social Icons
 
-[![Example email with a portrait, contact details, and five social icons in the signature](.github/assets/signature-email-indigo.webp)](https://dmhendricks.github.io/signature-social-icons/signature-example.html)
+[![Example email with a portrait, contact details, and five social icons in the signature](.github/assets/signature-email-indigo-arrow.webp)](https://dmhendricks.github.io/signature-social-icons/signature-example.html)
 
 Social media icons for e-mail signatures, rendered as PNGs from SVG sources and served free through the [jsDelivr](https://www.jsdelivr.com/?utm_source=github.com&utm_medium=campaign&utm_content=link&utm_campaign=dmhendricks%2Fsignature-social-icons) CDN. See them in use in this [example signature](https://dmhendricks.github.io/signature-social-icons/signature-example.html), or browse the full set in the [icon preview](https://dmhendricks.github.io/signature-social-icons/).
 
